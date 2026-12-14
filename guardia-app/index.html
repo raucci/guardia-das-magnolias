@@ -1,0 +1,3539 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Magnólias" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='60' fill='%2312100E'/%3E%3Ccircle cx='60' cy='60' r='56' fill='none' stroke='%23C5A059' stroke-width='4'/%3E%3Cpath d='M60 22 C72 38 72 54 60 64 C48 54 48 38 60 22 Z' fill='%23D99B9B'/%3E%3Cpath d='M28 52 C44 48 54 56 60 64 C48 68 36 64 28 52 Z' fill='%23EBC3C3'/%3E%3Cpath d='M92 52 C76 48 66 56 60 64 C72 68 84 64 92 52 Z' fill='%23EBC3C3'/%3E%3Cpath d='M38 82 C46 68 54 64 60 64 C56 76 48 84 38 82 Z' fill='%233A5A40'/%3E%3Cpath d='M82 82 C74 68 66 64 60 64 C64 76 72 84 82 82 Z' fill='%233A5A40'/%3E%3Ccircle cx='60' cy='62' r='5' fill='%23C5A059'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='60' fill='%2312100E'/%3E%3Ccircle cx='60' cy='60' r='56' fill='none' stroke='%23C5A059' stroke-width='4'/%3E%3Cpath d='M60 22 C72 38 72 54 60 64 C48 54 48 38 60 22 Z' fill='%23D99B9B'/%3E%3Cpath d='M28 52 C44 48 54 56 60 64 C48 68 36 64 28 52 Z' fill='%23EBC3C3'/%3E%3Cpath d='M92 52 C76 48 66 56 60 64 C72 68 84 64 92 52 Z' fill='%23EBC3C3'/%3E%3Cpath d='M38 82 C46 68 54 64 60 64 C56 76 48 84 38 82 Z' fill='%233A5A40'/%3E%3Cpath d='M82 82 C74 68 66 64 60 64 C64 76 72 84 82 82 Z' fill='%233A5A40'/%3E%3Ccircle cx='60' cy='62' r='5' fill='%23C5A059'/%3E%3C/svg%3E" />
+  <title>Guardiã das Magnólias — Cuidando com Amor</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <!-- Supabase JS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              amoled: '#000000',
+              surface: '#111111',
+              surface2: '#181818',
+              borderGold: '#2A2620',
+              magnolia: '#D99B9B',
+              gold: '#C5A059',
+              sage: '#3A5A40',
+              sageLight: '#4E7A56'
+            },
+            fontFamily: {
+              serifTitle: ['Cinzel', 'serif'],
+              sans: ['Plus Jakarta Sans', 'sans-serif']
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <style>
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    body {
+      background-color: #000000;
+      color: #EDEDED;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overscroll-behavior-y: contain;
+      margin: 0;
+    }
+    .amoled-card {
+      background-color: #111111;
+      border: 1px solid #2A2520;
+    }
+    .amoled-card-elevated {
+      background-color: #161616;
+      border: 1px solid #3A3229;
+    }
+    .btn-active:active {
+      transform: scale(0.97);
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    @keyframes pulse-slow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.65; transform: scale(1.04); }
+    }
+    .pulse-live {
+      animation: pulse-slow 2s infinite ease-in-out;
+    }
+    @keyframes toast-in {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-enter {
+      animation: toast-in 0.2s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-amoled text-[#EDEDED] min-h-screen flex flex-col justify-between selection:bg-magnolia selection:text-black">
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] w-[92%] max-w-md pointer-events-none space-y-2"></div>
+
+  <!-- TOP BAR / HEADER -->
+  <header class="w-full max-w-md mx-auto px-4 pt-5 pb-3.5 flex items-center justify-between border-b border-[#221E1A]">
+    <div class="flex items-center gap-3 cursor-pointer" onclick="app.goHome()">
+      <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='60' fill='%2312100E'/%3E%3Ccircle cx='60' cy='60' r='56' fill='none' stroke='%23C5A059' stroke-width='4'/%3E%3Cpath d='M60 22 C72 38 72 54 60 64 C48 54 48 38 60 22 Z' fill='%23D99B9B'/%3E%3Cpath d='M28 52 C44 48 54 56 60 64 C48 68 36 64 28 52 Z' fill='%23EBC3C3'/%3E%3Cpath d='M92 52 C76 48 66 56 60 64 C72 68 84 64 92 52 Z' fill='%23EBC3C3'/%3E%3Cpath d='M38 82 C46 68 54 64 60 64 C56 76 48 84 38 82 Z' fill='%233A5A40'/%3E%3Cpath d='M82 82 C74 68 66 64 60 64 C64 76 72 84 82 82 Z' fill='%233A5A40'/%3E%3Ccircle cx='60' cy='62' r='5' fill='%23C5A059'/%3E%3C/svg%3E" alt="Logo Guardiã das Magnólias" class="w-12 h-12 rounded-full object-cover border border-gold/60 shadow-md shrink-0" />
+      <div>
+        <h1 class="font-serifTitle text-base font-bold tracking-wider text-[#F5EFE6] leading-tight">GUARDIÃ DAS MAGNÓLIAS</h1>
+        <p class="text-xs tracking-widest uppercase text-magnolia font-semibold">Cuidando com Amor • Viseu</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button id="headerBackBtn" onclick="app.logout()" class="hidden px-4 py-2.5 rounded-2xl bg-surface2 border border-[#38312A] text-sm font-bold text-white hover:border-gold/60 btn-active">
+        Sair
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main id="mainView" class="w-full max-w-md mx-auto flex-1 px-4 py-5 space-y-5">
+  </main>
+
+  <!-- FOOTER DISCRETO E ACESSÍVEL -->
+  <footer class="w-full max-w-md mx-auto px-4 py-4 border-t border-[#1D1A16] flex items-center justify-between gap-2 text-xs text-gray-400">
+    <button onclick="app.openSupportModal()" class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#121212] border border-[#2C2722] text-sm text-gray-200 hover:border-magnolia/60 btn-active font-semibold">
+      <span>💬</span>
+      <span>Apoio Técnico</span>
+    </button>
+
+    <div class="flex items-center gap-2">
+      <button id="syncIndicator" onclick="app.manualSync()" title="Toque para sincronizar agora" class="text-xs text-gray-400 px-2 py-1.5 rounded-lg hover:bg-surface2 btn-active">● Demo Local</button>
+      <button onclick="app.openLucaPinModal()" class="text-xs text-gray-500 hover:text-gray-300 px-2 py-1.5 rounded-lg">
+        Demo • 🔒
+      </button>
+    </div>
+  </footer>
+
+  <!-- MODAL GENÉRICO -->
+  <div id="modalOverlay" class="fixed inset-0 bg-black/90 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div id="modalContent" class="w-full max-w-md amoled-card-elevated rounded-3xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+    </div>
+  </div>
+
+  <!-- INPUT OCULTO PARA CONVERSÃO DE FOTO EM BASE64 -->
+  <input type="file" id="photoFileInput" accept="image/*" class="hidden" />
+
+  <script>
+    const STORAGE_KEY = 'guardia_magnolias_demo_v1';
+    const DEMO_SUPPORT_EMAIL = 'demo@example.com';
+    const CFG_CASA3_KEY = 'cfg_casa3_full';
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function createInitialsAvatar(name, bgHex, borderHex) {
+      const initials = String(name || '?')
+        .trim()
+        .split(/\s+/)
+        .map(n => n[0])
+        .join('')
+        .slice(0, 2)
+        .toUpperCase() || '?';
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+        <rect width="160" height="160" rx="80" fill="${bgHex}"/>
+        <circle cx="80" cy="80" r="76" fill="none" stroke="${borderHex}" stroke-width="4"/>
+        <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#F5EFE6" font-family="Plus Jakarta Sans, sans-serif" font-size="52" font-weight="700">${escapeHtml(initials)}</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    function createDemoSeedData() {
+      const now = new Date();
+      const day = now.getDay();
+      const diffToMonday = (day === 0 ? -6 : 1 - day);
+      const monday = new Date(now);
+      monday.setHours(0, 0, 0, 0);
+      monday.setDate(now.getDate() + diffToMonday);
+
+      const mkIso = (offsetDays, hour, min = 0) => {
+        const d = new Date(monday);
+        d.setDate(monday.getDate() + offsetDays);
+        d.setHours(hour, min, 0, 0);
+        return d.toISOString();
+      };
+      const mkDate = (offsetDays) => {
+        const d = new Date(monday);
+        d.setDate(monday.getDate() + offsetDays);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      };
+
+      const activeStart = new Date(now.getTime() - 3 * 3600000);
+      return {
+        pontos: [
+          {
+            id: 9001,
+            cuidadorId: 2,
+            casaId: 1,
+            entrada: mkIso(0, 19, 0),
+            saida: mkIso(1, 9, 0),
+            totalHoras: 14,
+            status: 'fechado',
+            observacoes: 'Turno noturno demo'
+          },
+          {
+            id: 9002,
+            cuidadorId: 3,
+            casaId: 3,
+            entrada: mkIso(1, 9, 0),
+            saida: mkIso(1, 17, 0),
+            totalHoras: 8,
+            status: 'fechado',
+            observacoes: 'Turno diurno demo'
+          },
+          {
+            id: 9003,
+            cuidadorId: 1,
+            casaId: 3,
+            entrada: mkIso(2, 9, 0),
+            saida: mkIso(2, 17, 0),
+            totalHoras: 8,
+            status: 'fechado',
+            observacoes: 'Cobertura da gestora'
+          },
+          {
+            id: 9004,
+            cuidadorId: 2,
+            casaId: 2,
+            entrada: activeStart.toISOString(),
+            saida: null,
+            totalHoras: 0,
+            status: 'aberto',
+            observacoes: ''
+          }
+        ],
+        folgas: [
+          {
+            id: 8001,
+            cuidadorId: 3,
+            data: mkDate(3),
+            motivo: 'Folga semanal (Demo)'
+          }
+        ]
+      };
+    }
+
+    const DEMO_SEED = createDemoSeedData();
+
+    const DEFAULT_STATE = {
+      _v4Schema: true,
+      lucaPin: '0000',
+      casa3FullRepasse: false,
+      supabaseUrl: '',
+      supabaseKey: '',
+      cuidadores: [
+        {
+          id: 1,
+          nome: 'Ana',
+          cargo: 'Gestora & Cuidadora',
+          pin: '1234',
+          valorHora: 6.00,
+          isAdmin: true,
+          avatarBase64: createInitialsAvatar('Ana', '#3A5A40', '#C5A059')
+        },
+        {
+          id: 2,
+          nome: 'Carla',
+          cargo: 'Cuidadora de Confiança',
+          pin: '1234',
+          valorHora: 6.00,
+          isAdmin: false,
+          avatarBase64: createInitialsAvatar('Carla', '#2B1F23', '#D99B9B')
+        },
+        {
+          id: 3,
+          nome: 'Helena',
+          cargo: 'Cuidadora de Confiança',
+          pin: '1234',
+          valorHora: 6.00,
+          isAdmin: false,
+          avatarBase64: createInitialsAvatar('Helena', '#1F242D', '#93C5FD')
+        }
+      ],
+      casas: [
+        { id: 1, nome: 'Casa 1', paciente: 'Casa 1 (Noite)', valorCliente: 6.00, icone: '👵', horarioPadrao: '19:00 às 09:00 (Noturno)' },
+        { id: 2, nome: 'Casa 2', paciente: 'Casa 2 (Dia)', valorCliente: 6.50, icone: '🏡', horarioPadrao: '09:30 às 21:30 (Diurno)' },
+        { id: 3, nome: 'Casa 3', paciente: 'Casa 3 (Turnos)', valorCliente: 7.50, icone: '👴', horarioPadrao: 'Turnos Manhã / Noite' }
+      ],
+      pontos: DEMO_SEED.pontos,
+      folgas: DEMO_SEED.folgas,
+      pagamentos: {},
+      pendingPontos: [],
+      pendingDeletedPontos: [],
+      pendingFolgas: [],
+      pendingDeletedFolgas: [],
+      pendingCuidadores: [],
+      pendingPagamentos: [],
+      pendingLucaPin: false
+    };
+
+    const app = {
+      state: null,
+      currentUser: null,
+      selectedCasaId: 1,
+      pinBuffer: '',
+      pinTargetUser: null,
+      activeTimerInterval: null,
+      adminTab: 'resumo',
+      semanaOffset: 0,
+      overrideFilterCuidador: 'all',
+      overrideFilterPeriodo: 'semana',
+      overrideShowLimit: 50,
+      showAllPersonalShifts: false,
+      showOldFolgas: false,
+      revealedPinIds: {},
+      supabaseClient: null,
+      _realtimeChannel: null,
+      _cloudSyncInterval: null,
+      _isSyncingUp: false,
+      _queuedSyncUp: false,
+      _isPulling: false,
+      _lastSyncError: false,
+      _deferredRender: false,
+      _actionLock: false,
+
+      init() {
+        this.registerPwaManifest();
+        this.loadState();
+        this.bindGlobalListeners();
+        this.initSupabase();
+        this.renderHome();
+      },
+
+      registerPwaManifest() {
+        try {
+          if (location.protocol === 'file:') return;
+          const logoLink = document.querySelector('link[rel="icon"]');
+          const manifest = {
+            name: 'Guardiã das Magnólias',
+            short_name: 'Magnólias',
+            start_url: './',
+            display: 'standalone',
+            background_color: '#000000',
+            theme_color: '#000000',
+            icons: logoLink ? [{ src: logoLink.href, sizes: '240x240', type: 'image/jpeg' }] : []
+          };
+          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+          const link = document.createElement('link');
+          link.rel = 'manifest';
+          link.href = URL.createObjectURL(blob);
+          document.head.appendChild(link);
+        } catch (e) {}
+      },
+
+      loadState() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          try {
+            const parsed = JSON.parse(saved);
+            const isFirstV4Migration = !parsed._v4Schema;
+            this.state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed, _v4Schema: true };
+
+            if (!this.state.supabaseUrl || !this.state.supabaseUrl.trim()) {
+              this.state.supabaseUrl = DEFAULT_STATE.supabaseUrl;
+            }
+            if (!this.state.supabaseKey || !this.state.supabaseKey.trim()) {
+              this.state.supabaseKey = DEFAULT_STATE.supabaseKey;
+            }
+            if (!Array.isArray(this.state.cuidadores) || this.state.cuidadores.length === 0) {
+              this.state.cuidadores = JSON.parse(JSON.stringify(DEFAULT_STATE.cuidadores));
+            }
+            if (!Array.isArray(this.state.casas) || this.state.casas.length === 0) {
+              this.state.casas = JSON.parse(JSON.stringify(DEFAULT_STATE.casas));
+            }
+            if (!Array.isArray(this.state.pontos)) this.state.pontos = [];
+            if (!Array.isArray(this.state.folgas)) this.state.folgas = [];
+            if (!this.state.pagamentos || typeof this.state.pagamentos !== 'object') this.state.pagamentos = {};
+
+            ['pendingPontos', 'pendingDeletedPontos', 'pendingFolgas', 'pendingDeletedFolgas', 'pendingCuidadores', 'pendingPagamentos'].forEach(k => {
+              if (!Array.isArray(this.state[k])) this.state[k] = [];
+            });
+            this.state.pendingLucaPin = Boolean(this.state.pendingLucaPin);
+
+            this.state.cuidadores.forEach(c => {
+              c.id = Number(c.id);
+              if (!c.avatarBase64) {
+                c.avatarBase64 = createInitialsAvatar(c.nome, c.isAdmin ? '#3A5A40' : '#2B1F23', c.isAdmin ? '#C5A059' : '#D99B9B');
+              }
+            });
+
+            if (isFirstV4Migration) {
+              this.state.pontos.forEach(p => {
+                if (p.status === 'aberto') this.markPending('pendingPontos', Number(p.id));
+              });
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+            }
+          } catch (e) {
+            this.state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+          }
+        } else {
+          this.state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+        }
+      },
+
+      bindGlobalListeners() {
+        if (this._listenersBound) return;
+        this._listenersBound = true;
+
+        window.addEventListener('online', () => {
+          this.updateSyncIndicator();
+          this.syncToCloud().then(() => this.pullFromCloud());
+        });
+        window.addEventListener('offline', () => {
+          this.updateSyncIndicator();
+        });
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden && this.supabaseClient) {
+            this.syncToCloud().then(() => this.pullFromCloud());
+          }
+        });
+        document.addEventListener('keydown', (e) => {
+          const modalHidden = document.getElementById('modalOverlay').classList.contains('hidden');
+          if (!modalHidden) {
+            if (e.key === 'Escape') this.closeModal();
+            return;
+          }
+          if (this.pinTargetUser && !this.currentUser) {
+            if (/^\d$/.test(e.key)) this.pressPinDigit(e.key);
+            else if (e.key === 'Backspace') this.backspacePin();
+            else if (e.key === 'Escape') this.logout();
+          }
+        });
+      },
+
+      markPending(queueKey, item) {
+        if (!Array.isArray(this.state[queueKey])) this.state[queueKey] = [];
+        if (!this.state[queueKey].includes(item)) {
+          this.state[queueKey].push(item);
+        }
+      },
+
+      unmarkPending(queueKey, item) {
+        if (!Array.isArray(this.state[queueKey])) return;
+        this.state[queueKey] = this.state[queueKey].filter(x => x !== item);
+      },
+
+      getTotalPendingCount() {
+        return (
+          (this.state.pendingPontos?.length || 0) +
+          (this.state.pendingDeletedPontos?.length || 0) +
+          (this.state.pendingFolgas?.length || 0) +
+          (this.state.pendingDeletedFolgas?.length || 0) +
+          (this.state.pendingCuidadores?.length || 0) +
+          (this.state.pendingPagamentos?.length || 0) +
+          (this.state.pendingLucaPin ? 1 : 0)
+        );
+      },
+
+      updateSyncIndicator(stateOverride = null) {
+        const ind = document.getElementById('syncIndicator');
+        if (!ind) return;
+
+        if (stateOverride === 'syncing') {
+          ind.innerHTML = '<span class="text-gold font-semibold">🔄 A sincronizar...</span>';
+          return;
+        }
+        if (!this.supabaseClient) {
+          ind.innerHTML = '<span class="text-magnolia font-semibold">● Demo Local</span>';
+          return;
+        }
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          const pend = this.getTotalPendingCount();
+          ind.innerHTML = `<span class="text-amber-400 font-semibold">📴 Offline${pend > 0 ? ` (${pend})` : ''}</span>`;
+          return;
+        }
+        const pend = this.getTotalPendingCount();
+        if (this._lastSyncError || pend > 0) {
+          ind.innerHTML = `<span class="text-amber-300 font-semibold">🟡 Pendente${pend > 0 ? ` (${pend})` : ''}</span>`;
+          return;
+        }
+        ind.innerHTML = '<span class="text-emerald-400 font-semibold">☁️ Nuvem OK</span>';
+      },
+
+      async saveState({ skipCloud = false } = {}) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+        this.updateSyncIndicator();
+        if (!skipCloud) {
+          await this.syncToCloud();
+        }
+      },
+
+      initSupabase() {
+        const url = (this.state.supabaseUrl || DEFAULT_STATE.supabaseUrl || '').trim();
+        const key = (this.state.supabaseKey || DEFAULT_STATE.supabaseKey || '').trim();
+
+        if (this.supabaseClient && this._realtimeChannel) {
+          try { this.supabaseClient.removeChannel(this._realtimeChannel); } catch (e) {}
+          this._realtimeChannel = null;
+        }
+
+        if (url && key && window.supabase) {
+          try {
+            this.supabaseClient = window.supabase.createClient(url, key);
+            this.updateSyncIndicator();
+
+            this.syncToCloud().then(() => this.pullFromCloud());
+
+            try {
+              this._realtimeChannel = this.supabaseClient
+                .channel('public-db-sync')
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'pontos' }, () => app.pullFromCloud())
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'cuidadores' }, () => app.pullFromCloud())
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'folgas' }, () => app.pullFromCloud())
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'pagamentos' }, () => app.pullFromCloud())
+                .subscribe();
+            } catch (errCh) {}
+
+            if (!this._cloudSyncInterval) {
+              this._cloudSyncInterval = setInterval(() => {
+                if (this.getTotalPendingCount() > 0) {
+                  this.syncToCloud().then(() => this.pullFromCloud());
+                } else {
+                  this.pullFromCloud();
+                }
+              }, 12000);
+            }
+          } catch (e) {
+            console.warn('Erro ao iniciar Supabase:', e);
+            this.supabaseClient = null;
+            this.updateSyncIndicator();
+          }
+        } else {
+          this.supabaseClient = null;
+          this.updateSyncIndicator();
+        }
+      },
+
+      async manualSync() {
+        if (!this.supabaseClient) {
+          this.showToast('Sem ligação à nuvem configurada. Dados guardados no telemóvel.', 'info');
+          return;
+        }
+        await this.syncToCloud({ forceAll: true });
+        await this.pullFromCloud();
+        if (this._lastSyncError) {
+          this.showToast('Sem internet neste momento — dados guardados aqui no telemóvel.', 'warn');
+        } else {
+          this.showToast('Tudo sincronizado com a nuvem!', 'success');
+        }
+      },
+
+      async syncToCloud({ forceAll = false } = {}) {
+        if (!this.supabaseClient) return;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          this.updateSyncIndicator();
+          return;
+        }
+        if (this._isSyncingUp) {
+          this._queuedSyncUp = true;
+          return;
+        }
+
+        this._isSyncingUp = true;
+        this.updateSyncIndicator('syncing');
+        let hadError = false;
+
+        try {
+          // 1. Apagar pontos removidos localmente
+          if (this.state.pendingDeletedPontos.length > 0) {
+            const idsDel = [...this.state.pendingDeletedPontos];
+            const { error } = await this.supabaseClient.from('pontos').delete().in('id', idsDel);
+            if (!error) {
+              this.state.pendingDeletedPontos = this.state.pendingDeletedPontos.filter(id => !idsDel.includes(id));
+            } else {
+              hadError = true;
+            }
+          }
+
+          // 2. Apagar folgas removidas localmente
+          if (this.state.pendingDeletedFolgas.length > 0) {
+            const idsDelF = [...this.state.pendingDeletedFolgas];
+            const { error } = await this.supabaseClient.from('folgas').delete().in('id', idsDelF);
+            if (!error) {
+              this.state.pendingDeletedFolgas = this.state.pendingDeletedFolgas.filter(id => !idsDelF.includes(id));
+            } else {
+              hadError = true;
+            }
+          }
+
+          // 3. Sincronizar cuidadoras + PIN Master Luca
+          const pendingCuidIds = forceAll
+            ? this.state.cuidadores.map(c => Number(c.id))
+            : [...this.state.pendingCuidadores];
+
+          if (pendingCuidIds.length > 0 || this.state.pendingLucaPin || forceAll) {
+            const cuidPayload = this.state.cuidadores
+              .filter(c => pendingCuidIds.includes(Number(c.id)))
+              .map(c => ({
+                id: Number(c.id),
+                nome: c.nome,
+                cargo: c.cargo,
+                pin: String(c.pin),
+                valor_hora: Number(c.valorHora || 6.00),
+                is_admin: Boolean(c.isAdmin)
+              }));
+
+            if (this.state.pendingLucaPin || forceAll) {
+              cuidPayload.push({
+                id: 999,
+                nome: 'Admin (Dev)',
+                cargo: 'Master Dev',
+                pin: String(this.state.lucaPin || '0000'),
+                valor_hora: 0.00,
+                is_admin: true
+              });
+            }
+
+            if (cuidPayload.length > 0) {
+              const { error } = await this.supabaseClient.from('cuidadores').upsert(cuidPayload, { onConflict: 'id' });
+              if (!error) {
+                this.state.pendingCuidadores = this.state.pendingCuidadores.filter(id => !pendingCuidIds.includes(id));
+                if (this.state.pendingLucaPin || forceAll) this.state.pendingLucaPin = false;
+
+                // Tentativa opcional de guardar avatar_url caso a coluna exista na tabela
+                for (const cId of pendingCuidIds) {
+                  const cObj = this.state.cuidadores.find(x => Number(x.id) === Number(cId));
+                  if (cObj && cObj.avatarBase64 && !cObj.avatarBase64.startsWith('data:image/svg+xml')) {
+                    try {
+                      await this.supabaseClient.from('cuidadores').update({ avatar_url: cObj.avatarBase64 }).eq('id', Number(cObj.id));
+                    } catch (e) {}
+                  }
+                }
+              } else {
+                hadError = true;
+              }
+            }
+          }
+
+          // 4. Sincronizar pontos criados/editados
+          const pendingPontoIds = forceAll
+            ? this.state.pontos.map(p => Number(p.id))
+            : [...this.state.pendingPontos];
+
+          if (pendingPontoIds.length > 0) {
+            const pontosPayload = this.state.pontos
+              .filter(p => pendingPontoIds.includes(Number(p.id)))
+              .map(p => ({
+                id: Number(p.id),
+                cuidador_id: Number(p.cuidadorId),
+                casa_id: Number(p.casaId),
+                entrada: p.entrada,
+                saida: p.saida,
+                total_horas: Number(p.totalHoras || 0),
+                status: p.status || 'fechado',
+                observacoes: p.observacoes || ''
+              }));
+
+            if (pontosPayload.length > 0) {
+              const { error } = await this.supabaseClient.from('pontos').upsert(pontosPayload, { onConflict: 'id' });
+              if (!error) {
+                this.state.pendingPontos = this.state.pendingPontos.filter(id => !pendingPontoIds.includes(id));
+              } else {
+                hadError = true;
+              }
+            } else {
+              this.state.pendingPontos = this.state.pendingPontos.filter(id => !pendingPontoIds.includes(id));
+            }
+          }
+
+          // 5. Sincronizar folgas criadas
+          const pendingFolgaIds = forceAll
+            ? this.state.folgas.map(f => Number(f.id))
+            : [...this.state.pendingFolgas];
+
+          if (pendingFolgaIds.length > 0) {
+            const folgasPayload = this.state.folgas
+              .filter(f => pendingFolgaIds.includes(Number(f.id)))
+              .map(f => ({
+                id: Number(f.id),
+                cuidador_id: Number(f.cuidadorId),
+                data: f.data,
+                motivo: f.motivo || 'Folga'
+              }));
+
+            if (folgasPayload.length > 0) {
+              const { error } = await this.supabaseClient.from('folgas').upsert(folgasPayload, { onConflict: 'id' });
+              if (!error) {
+                this.state.pendingFolgas = this.state.pendingFolgas.filter(id => !pendingFolgaIds.includes(id));
+              } else {
+                hadError = true;
+              }
+            } else {
+              this.state.pendingFolgas = this.state.pendingFolgas.filter(id => !pendingFolgaIds.includes(id));
+            }
+          }
+
+          // 6. Sincronizar pagamentos e flag Casa 3
+          const pendingPagKeys = forceAll
+            ? [...Object.keys(this.state.pagamentos || {}), CFG_CASA3_KEY]
+            : [...this.state.pendingPagamentos];
+
+          if (pendingPagKeys.length > 0) {
+            const uniqueKeys = Array.from(new Set(pendingPagKeys));
+            const pagPayload = uniqueKeys.map(chave => ({
+              chave,
+              status: chave === CFG_CASA3_KEY
+                ? Boolean(this.state.casa3FullRepasse)
+                : Boolean(this.state.pagamentos && this.state.pagamentos[chave])
+            }));
+
+            const { error } = await this.supabaseClient.from('pagamentos').upsert(pagPayload, { onConflict: 'chave' });
+            if (!error) {
+              this.state.pendingPagamentos = this.state.pendingPagamentos.filter(k => !uniqueKeys.includes(k));
+            } else {
+              hadError = true;
+            }
+          }
+
+          this._lastSyncError = hadError;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+        } catch (err) {
+          console.warn('Falha ao sincronizar para nuvem:', err);
+          this._lastSyncError = true;
+        } finally {
+          this._isSyncingUp = false;
+          this.updateSyncIndicator();
+          if (this._queuedSyncUp) {
+            this._queuedSyncUp = false;
+            this.syncToCloud();
+          }
+        }
+      },
+
+      async pullFromCloud() {
+        if (!this.supabaseClient || this._isPulling) return;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          this.updateSyncIndicator();
+          return;
+        }
+
+        this._isPulling = true;
+        try {
+          if (this.getTotalPendingCount() > 0 && !this._isSyncingUp) {
+            await this.syncToCloud();
+          }
+
+          let mudou = false;
+          let algumErro = false;
+
+          // 1. Cuidadoras (atualiza existentes e adiciona novas)
+          const { data: cuidData, error: cuidErr } = await this.supabaseClient.from('cuidadores').select('*');
+          if (cuidErr) {
+            algumErro = true;
+          } else if (Array.isArray(cuidData) && cuidData.length > 0) {
+            const pendCuid = new Set((this.state.pendingCuidadores || []).map(Number));
+            cuidData.forEach(row => {
+              const id = Number(row.id);
+              if (id === 999) {
+                if (!this.state.pendingLucaPin && String(this.state.lucaPin) !== String(row.pin)) {
+                  this.state.lucaPin = String(row.pin);
+                  mudou = true;
+                }
+                return;
+              }
+              const local = this.state.cuidadores.find(x => Number(x.id) === id);
+              if (local) {
+                if (!pendCuid.has(id)) {
+                  if (local.nome !== row.nome) { local.nome = row.nome; mudou = true; }
+                  if (row.cargo && local.cargo !== row.cargo) { local.cargo = row.cargo; mudou = true; }
+                  if (String(local.pin) !== String(row.pin)) { local.pin = String(row.pin); mudou = true; }
+                  if (Number(local.valorHora) !== Number(row.valor_hora)) { local.valorHora = Number(row.valor_hora); mudou = true; }
+                  if (Boolean(local.isAdmin) !== Boolean(row.is_admin)) { local.isAdmin = Boolean(row.is_admin); mudou = true; }
+                  if ('avatar_url' in row && row.avatar_url && local.avatarBase64 !== row.avatar_url) {
+                    local.avatarBase64 = row.avatar_url;
+                    mudou = true;
+                  }
+                }
+              } else {
+                this.state.cuidadores.push({
+                  id,
+                  nome: row.nome,
+                  cargo: row.cargo || 'Cuidadora de Confiança',
+                  pin: String(row.pin || '1234'),
+                  valorHora: Number(row.valor_hora || 6.00),
+                  isAdmin: Boolean(row.is_admin),
+                  avatarBase64: ('avatar_url' in row && row.avatar_url) ? row.avatar_url : ''
+                });
+                mudou = true;
+              }
+            });
+            if (mudou) {
+              this.state.cuidadores.sort((a, b) => Number(a.id) - Number(b.id));
+            }
+          }
+
+          // 2. Pontos (nuvem é fonte da verdade exceto itens em pendingPontos/pendingDeletedPontos)
+          const { data: pontosData, error: pontosErr } = await this.supabaseClient.from('pontos').select('*');
+          if (pontosErr) {
+            algumErro = true;
+          } else if (Array.isArray(pontosData)) {
+            const deletedSet = new Set((this.state.pendingDeletedPontos || []).map(Number));
+            const pendingSet = new Set((this.state.pendingPontos || []).map(Number));
+            const localMap = new Map((this.state.pontos || []).map(p => [Number(p.id), p]));
+
+            const mapa = new Map();
+            pontosData.forEach(row => {
+              const id = Number(row.id);
+              if (deletedSet.has(id)) return;
+              mapa.set(id, {
+                id,
+                cuidadorId: Number(row.cuidador_id),
+                casaId: Number(row.casa_id),
+                entrada: row.entrada,
+                saida: row.saida,
+                totalHoras: Number(row.total_horas || 0),
+                status: row.status || 'fechado',
+                observacoes: row.observacoes || ''
+              });
+            });
+
+            pendingSet.forEach(id => {
+              if (!deletedSet.has(id) && localMap.has(id)) {
+                mapa.set(id, localMap.get(id));
+              }
+            });
+
+            const novaLista = Array.from(mapa.values()).sort((a, b) => new Date(b.entrada) - new Date(a.entrada));
+            if (JSON.stringify(novaLista) !== JSON.stringify(this.state.pontos || [])) {
+              this.state.pontos = novaLista;
+              mudou = true;
+            }
+          }
+
+          // 3. Folgas
+          const { data: folgasData, error: folgasErr } = await this.supabaseClient.from('folgas').select('*');
+          if (folgasErr) {
+            algumErro = true;
+          } else if (Array.isArray(folgasData)) {
+            const deletedFSet = new Set((this.state.pendingDeletedFolgas || []).map(Number));
+            const pendingFSet = new Set((this.state.pendingFolgas || []).map(Number));
+            const localFMap = new Map((this.state.folgas || []).map(f => [Number(f.id), f]));
+
+            const mapaF = new Map();
+            folgasData.forEach(r => {
+              const id = Number(r.id);
+              if (deletedFSet.has(id)) return;
+              mapaF.set(id, {
+                id,
+                cuidadorId: Number(r.cuidador_id),
+                data: r.data,
+                motivo: r.motivo || 'Folga'
+              });
+            });
+
+            pendingFSet.forEach(id => {
+              if (!deletedFSet.has(id) && localFMap.has(id)) {
+                mapaF.set(id, localFMap.get(id));
+              }
+            });
+
+            const novaListaF = Array.from(mapaF.values()).sort((a, b) => new Date(a.data) - new Date(b.data));
+            if (JSON.stringify(novaListaF) !== JSON.stringify(this.state.folgas || [])) {
+              this.state.folgas = novaListaF;
+              mudou = true;
+            }
+          }
+
+          // 4. Pagamentos e Config Casa 3
+          const { data: pagData, error: pagErr } = await this.supabaseClient.from('pagamentos').select('*');
+          if (pagErr) {
+            algumErro = true;
+          } else if (Array.isArray(pagData)) {
+            if (!this.state.pagamentos) this.state.pagamentos = {};
+            const pendPagSet = new Set(this.state.pendingPagamentos || []);
+            pagData.forEach(r => {
+              if (r.chave === CFG_CASA3_KEY) {
+                if (!pendPagSet.has(r.chave) && Boolean(this.state.casa3FullRepasse) !== Boolean(r.status)) {
+                  this.state.casa3FullRepasse = Boolean(r.status);
+                  mudou = true;
+                }
+              } else if (!pendPagSet.has(r.chave) && this.state.pagamentos[r.chave] !== Boolean(r.status)) {
+                this.state.pagamentos[r.chave] = Boolean(r.status);
+                mudou = true;
+              }
+            });
+          }
+
+          this._lastSyncError = algumErro;
+          this.updateSyncIndicator();
+
+          if (mudou) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+            this.renderCurrentViewSafely();
+          }
+        } catch (err) {
+          console.warn('Falha ao descarregar da nuvem:', err);
+          this._lastSyncError = true;
+          this.updateSyncIndicator();
+        } finally {
+          this._isPulling = false;
+        }
+      },
+
+      renderCurrentViewSafely() {
+        const modalOpen = !document.getElementById('modalOverlay').classList.contains('hidden');
+        const activeTag = document.activeElement ? document.activeElement.tagName : '';
+        const typingInField = activeTag === 'INPUT' || activeTag === 'SELECT' || activeTag === 'TEXTAREA';
+        const enteringPin = this.pinTargetUser && !this.currentUser;
+
+        if (modalOpen || typingInField || enteringPin) {
+          this._deferredRender = true;
+          return;
+        }
+        this._deferredRender = false;
+        this.renderCurrentView();
+      },
+
+      renderCurrentView() {
+        if (this.currentUser) {
+          if (this.currentUser.isLuca) {
+            this.renderLucaDashboard();
+          } else {
+            this.renderUserDashboard();
+          }
+        } else if (this.pinTargetUser) {
+          this.renderPinScreen();
+        } else {
+          this.renderHome();
+        }
+      },
+
+      // --- UTILIDADES & REGRAS DE NEGÓCIO ---
+
+      calcularDuracaoMinutos(entradaIso, saidaIso) {
+        const start = new Date(entradaIso).getTime();
+        const end = new Date(saidaIso).getTime();
+        return Math.max(0, Math.round((end - start) / 60000));
+      },
+
+      formatarTempoDecorridoCurto(entradaIso) {
+        const totalMin = this.calcularDuracaoMinutos(entradaIso, new Date().toISOString());
+        const h = Math.floor(totalMin / 60);
+        const m = totalMin % 60;
+        if (h === 0) return `${m} min`;
+        return `${h}h ${String(m).padStart(2, '0')}m`;
+      },
+
+      arredondarBlocosMeiaHora(minutos) {
+        if (minutos < 15) return 0;
+        const horasExatas = minutos / 60;
+        const blocos = Math.round(horasExatas * 2) / 2;
+        return Math.max(0.5, blocos);
+      },
+
+      obterValorHoraCuidadora(cuidadorId, casaId) {
+        const cuidador = this.state.cuidadores.find(c => Number(c.id) === Number(cuidadorId));
+        const casa = this.state.casas.find(c => Number(c.id) === Number(casaId));
+        if (!cuidador || !casa) return 6.00;
+        if (cuidador.isAdmin) return Number(casa.valorCliente);
+        if (Number(casaId) === 3 && this.state.casa3FullRepasse) {
+          return Number(casa.valorCliente);
+        }
+        return Number(cuidador.valorHora || 6.00);
+      },
+
+      formatarDataYMD(dateObj) {
+        const d = dateObj ? new Date(dateObj) : new Date();
+        const year = d.getFullYear();
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+      },
+
+      formatarDataCurta(dateObj) {
+        return new Date(dateObj).toLocaleDateString('pt-PT', { day: '2-digit', month: '2-digit' });
+      },
+
+      formatarMoeda(valor) {
+        return Number(valor || 0).toLocaleString('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+      },
+
+      formatarHoras(horas) {
+        const num = Number(horas || 0);
+        const inteiras = Math.floor(num);
+        const meia = Math.round((num - inteiras) * 60);
+        if (meia === 30) {
+          return inteiras > 0 ? `${inteiras}h30` : `30 min`;
+        }
+        return `${inteiras}h`;
+      },
+
+      obterIntervaloSemana(offsetSemanas = 0) {
+        const now = new Date();
+        const day = now.getDay();
+        const diff = now.getDate() - day + (day === 0 ? -6 : 1) + (offsetSemanas * 7);
+        const inicio = new Date(now.getFullYear(), now.getMonth(), diff, 0, 0, 0, 0);
+        const fimExclusivo = new Date(inicio.getFullYear(), inicio.getMonth(), inicio.getDate() + 7, 0, 0, 0, 0);
+        const domingo = new Date(inicio.getFullYear(), inicio.getMonth(), inicio.getDate() + 6, 23, 59, 59, 999);
+        return { inicio, fimExclusivo, domingo };
+      },
+
+      obterInicioSemanaAtual() {
+        return this.obterIntervaloSemana(0).inicio;
+      },
+
+      obterLabelSemana(offsetSemanas = 0) {
+        if (offsetSemanas === 0) return 'Semana Atual';
+        if (offsetSemanas === -1) return 'Semana Passada';
+        if (offsetSemanas < -1) return `Há ${Math.abs(offsetSemanas)} semanas`;
+        if (offsetSemanas === 1) return 'Próxima Semana';
+        return `Daqui a ${offsetSemanas} semanas`;
+      },
+
+      obterAvatarSrc(cuidador) {
+        if (cuidador && cuidador.avatarBase64) return cuidador.avatarBase64;
+        return createInitialsAvatar(cuidador ? cuidador.nome : '?', '#1E2923', '#C5A059');
+      },
+
+      fallbackAvatar(imgEl) {
+        imgEl.onerror = null;
+        const nome = imgEl.getAttribute('data-fallback-name') || '?';
+        imgEl.src = createInitialsAvatar(nome, '#231F1D', '#D99B9B');
+      },
+
+      showToast(message, type = 'success') {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const styles = {
+          success: { box: 'bg-emerald-950/95 border-emerald-500/60 text-emerald-100', icon: '✅' },
+          info: { box: 'bg-[#171717]/95 border-gold/60 text-white', icon: 'ℹ️' },
+          warn: { box: 'bg-amber-950/95 border-amber-500/60 text-amber-100', icon: '⚠️' },
+          error: { box: 'bg-rose-950/95 border-rose-500/60 text-rose-100', icon: '❌' }
+        };
+        const st = styles[type] || styles.info;
+        const el = document.createElement('div');
+        el.className = `toast-enter pointer-events-auto p-3.5 rounded-2xl border shadow-2xl backdrop-blur flex items-center gap-3 text-sm font-bold ${st.box}`;
+        el.innerHTML = `<span class="text-lg shrink-0">${st.icon}</span><span class="leading-snug">${escapeHtml(message)}</span>`;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 3200);
+      },
+
+      copiarTextoSeguro(texto, msgSucesso) {
+        const fallbackCopy = () => {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = texto;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            const ok = document.execCommand('copy');
+            ta.remove();
+            if (ok) {
+              this.showToast(msgSucesso, 'success');
+              return true;
+            }
+          } catch (e) {}
+          return false;
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(texto).then(() => {
+            this.showToast(msgSucesso, 'success');
+          }).catch(() => {
+            if (!fallbackCopy()) this.abrirModalCopiarManual(texto);
+          });
+        } else if (!fallbackCopy()) {
+          this.abrirModalCopiarManual(texto);
+        }
+      },
+
+      abrirModalCopiarManual(texto) {
+        this.openModal(`
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-[#2B2620] pb-2">
+              <h3 class="text-base font-extrabold text-white">📋 Copiar Mensagem</h3>
+              <button onclick="app.closeModal()" class="text-gray-400 text-lg px-2">✕</button>
+            </div>
+            <p class="text-sm text-gray-300">Selecione o texto abaixo e toque em Copiar para colar no WhatsApp:</p>
+            <textarea id="manualCopyBox" readonly rows="9"
+                      class="w-full p-3 rounded-2xl bg-black border border-gold/40 text-sm text-white">${escapeHtml(texto)}</textarea>
+            <button onclick="const el=document.getElementById('manualCopyBox'); el.select(); document.execCommand('copy'); app.showToast('Copiado!', 'success'); app.closeModal();"
+                    class="w-full py-3.5 rounded-2xl bg-gold text-black font-extrabold text-base">
+              Copiar Texto
+            </button>
+          </div>
+        `);
+      },
+
+      dispararCelebracao() {
+        if (typeof confetti === 'function') {
+          const colors = ['#D99B9B', '#C5A059', '#34D399', '#FAF6F0'];
+          confetti({ particleCount: 70, spread: 65, origin: { y: 0.65 }, colors });
+          setTimeout(() => confetti({ particleCount: 55, angle: 60, spread: 55, origin: { x: 0 }, colors }), 180);
+          setTimeout(() => confetti({ particleCount: 55, angle: 120, spread: 55, origin: { x: 1 }, colors }), 320);
+        }
+
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const ctx = new AudioCtx();
+          const notes = [523.25, 659.25, 783.99, 1046.50];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.09);
+            gain.gain.setValueAtTime(0.18, ctx.currentTime + idx * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.09 + 0.55);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + idx * 0.09);
+            osc.stop(ctx.currentTime + idx * 0.09 + 0.55);
+          });
+        } catch (e) {}
+      },
+
+      // --- NAVEGAÇÃO E LOGIN ---
+
+      goHome() {
+        this.logout();
+      },
+
+      logout() {
+        if (this.activeTimerInterval) clearInterval(this.activeTimerInterval);
+        this.currentUser = null;
+        this.pinBuffer = '';
+        this.pinTargetUser = null;
+        this.showAllPersonalShifts = false;
+        document.getElementById('headerBackBtn').classList.add('hidden');
+        this.renderHome();
+      },
+
+      renderHome() {
+        const main = document.getElementById('mainView');
+        const activeShifts = this.state.pontos.filter(p => p.status === 'aberto');
+
+        main.innerHTML = `
+          <div class="space-y-5">
+            ${activeShifts.length > 0 ? `
+              <div class="amoled-card rounded-2xl p-4 border-emerald-700/60 bg-emerald-950/25 flex items-center gap-3">
+                <span class="w-3.5 h-3.5 rounded-full bg-emerald-400 pulse-live shrink-0"></span>
+                <div>
+                  <p class="text-xs font-extrabold text-emerald-300 uppercase tracking-wider">Plantão Ativo Agora</p>
+                  <p class="text-sm text-gray-200 mt-0.5 leading-snug">
+                    ${activeShifts.map(s => {
+                      const c = this.state.cuidadores.find(x => Number(x.id) === Number(s.cuidadorId));
+                      const casa = this.state.casas.find(x => Number(x.id) === Number(s.casaId));
+                      return `<strong>${escapeHtml(c ? c.nome : '')}</strong> em ${escapeHtml(casa ? casa.paciente : '')}`;
+                    }).join(' • ')}
+                  </p>
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="amoled-card rounded-2xl p-3 border-gold/40 bg-[#14110D] flex items-center justify-between gap-2 text-xs">
+              <div>
+                <p class="font-extrabold text-gold uppercase tracking-wider">✨ Modo Demo (Portfólio)</p>
+                <p class="text-gray-300 mt-0.5">PIN padrão: <strong class="text-white">1234</strong> • Admin Dev: <strong class="text-white">0000</strong></p>
+              </div>
+              <button onclick="app.resetDemoData()" class="px-3 py-2 rounded-xl bg-surface2 border border-gold/40 text-gold font-bold shrink-0 btn-active">
+                Reset Demo
+              </button>
+            </div>
+
+            <div class="text-center space-y-1.5 pt-1">
+              <h2 class="text-2xl font-extrabold text-white">Quem está a entrar?</h2>
+              <p class="text-sm text-gray-300">Toque no seu perfil para abrir</p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4">
+              ${this.state.cuidadores.map(c => {
+                const emPlantao = activeShifts.find(s => Number(s.cuidadorId) === Number(c.id));
+                const casaAtiva = emPlantao ? this.state.casas.find(k => Number(k.id) === Number(emPlantao.casaId)) : null;
+                return `
+                  <div class="amoled-card rounded-3xl p-4 flex items-center justify-between hover:border-gold/70 transition cursor-pointer btn-active"
+                       onclick="app.selectUserForPin(${c.id})">
+                    <div class="flex items-center gap-4">
+                      <div class="relative shrink-0">
+                        <img src="${this.obterAvatarSrc(c)}"
+                             data-fallback-name="${escapeHtml(c.nome)}"
+                             onerror="app.fallbackAvatar(this)"
+                             alt="${escapeHtml(c.nome)}"
+                             class="w-16 h-16 rounded-full object-cover border-2 ${emPlantao ? 'border-emerald-400' : 'border-gold/60'}" />
+                        ${emPlantao ? `<span class="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-emerald-400 border-2 border-black"></span>` : ''}
+                      </div>
+                      <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                          <h3 class="text-xl font-extrabold text-white">${escapeHtml(c.nome)}</h3>
+                          ${c.isAdmin ? `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-gold/20 text-gold border border-gold/50 font-bold">GESTORA</span>` : ''}
+                        </div>
+                        <p class="text-sm text-gray-400">${escapeHtml(c.cargo)}</p>
+                        ${emPlantao ? `
+                          <p class="text-sm text-emerald-400 font-bold mt-1">
+                            🟢 Em turno: ${escapeHtml(casaAtiva ? casaAtiva.paciente : '')}
+                          </p>
+                        ` : `
+                          <p class="text-xs text-magnolia font-semibold mt-1">Toque para entrar →</p>
+                        `}
+                      </div>
+                    </div>
+
+                    <div class="w-11 h-11 rounded-2xl bg-surface2 border border-[#332D26] flex items-center justify-center text-gold text-xl font-bold shrink-0">
+                      ›
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      },
+
+      selectUserForPin(cuidadorId) {
+        const user = this.state.cuidadores.find(c => Number(c.id) === Number(cuidadorId));
+        if (!user) return;
+        this.pinTargetUser = user;
+        this.pinBuffer = '';
+        document.getElementById('headerBackBtn').classList.remove('hidden');
+        this.renderPinScreen();
+      },
+
+      renderPinScreen(errorMessage = '') {
+        const user = this.pinTargetUser;
+        if (!user) return this.renderHome();
+        const main = document.getElementById('mainView');
+        const dots = [0, 1, 2, 3].map(i => {
+          const filled = i < this.pinBuffer.length;
+          return `<div class="w-6 h-6 rounded-full transition-all ${filled ? 'bg-magnolia scale-110 shadow-[0_0_12px_#D99B9B]' : 'bg-surface2 border-2 border-gray-500'}"></div>`;
+        }).join('');
+
+        main.innerHTML = `
+          <div class="amoled-card rounded-3xl p-6 text-center space-y-5">
+            <div class="flex flex-col items-center space-y-2.5">
+              <img src="${this.obterAvatarSrc(user)}"
+                   data-fallback-name="${escapeHtml(user.nome)}"
+                   onerror="app.fallbackAvatar(this)"
+                   class="w-20 h-20 rounded-full object-cover border-2 border-gold" />
+              <h2 class="text-2xl font-extrabold text-white">Olá, ${escapeHtml(user.nome)}!</h2>
+              <p class="text-sm text-gray-300">Digite o seu PIN de 4 números</p>
+            </div>
+
+            <div class="flex justify-center gap-5 py-2">
+              ${dots}
+            </div>
+
+            ${errorMessage ? `<p class="text-sm font-bold text-rose-400 bg-rose-950/50 border border-rose-500/40 rounded-xl py-2 px-3">${escapeHtml(errorMessage)}</p>` : ''}
+
+            <div class="grid grid-cols-3 gap-3 max-w-[300px] mx-auto pt-1">
+              ${[1,2,3,4,5,6,7,8,9].map(n => `
+                <button onclick="app.pressPinDigit('${n}')"
+                        class="h-16 rounded-2xl bg-surface2 border border-[#352F29] text-2xl font-extrabold text-white active:bg-magnolia active:text-black transition btn-active">
+                  ${n}
+                </button>
+              `).join('')}
+              <button onclick="app.clearPin()"
+                      class="h-16 rounded-2xl bg-surface2 border border-[#352F29] text-xs font-extrabold text-gray-300 active:bg-gray-700 btn-active">
+                LIMPAR
+              </button>
+              <button onclick="app.pressPinDigit('0')"
+                      class="h-16 rounded-2xl bg-surface2 border border-[#352F29] text-2xl font-extrabold text-white active:bg-magnolia active:text-black transition btn-active">
+                0
+              </button>
+              <button onclick="app.backspacePin()"
+                      class="h-16 rounded-2xl bg-surface2 border border-[#352F29] text-2xl font-bold text-gray-200 active:bg-gray-700 btn-active">
+                ⌫
+              </button>
+            </div>
+
+            <div class="pt-3 flex items-center justify-between gap-2 border-t border-[#221E1A]">
+              <button onclick="app.logout()" class="px-4 py-3 rounded-2xl bg-surface2 border border-[#332D26] text-sm font-bold text-gray-200 btn-active">
+                ← Voltar
+              </button>
+              <button onclick="app.openChangePinModal(${user.id})" class="px-4 py-3 rounded-2xl text-sm font-bold text-magnolia hover:underline btn-active">
+                🔑 Alterar meu PIN
+              </button>
+            </div>
+          </div>
+        `;
+      },
+
+      pressPinDigit(digit) {
+        if (this.pinBuffer.length >= 4) return;
+        this.pinBuffer += digit;
+        this.renderPinScreen();
+
+        if (this.pinBuffer.length === 4) {
+          setTimeout(() => {
+            if (!this.pinTargetUser) return;
+            const freshUser = this.state.cuidadores.find(c => Number(c.id) === Number(this.pinTargetUser.id)) || this.pinTargetUser;
+            if (this.pinBuffer === String(freshUser.pin)) {
+              this.currentUser = freshUser;
+              this.pinTargetUser = null;
+              this.pinBuffer = '';
+              this.renderUserDashboard();
+            } else {
+              this.pinBuffer = '';
+              this.renderPinScreen('PIN incorreto. Tente novamente.');
+            }
+          }, 120);
+        }
+      },
+
+      clearPin() {
+        this.pinBuffer = '';
+        this.renderPinScreen();
+      },
+
+      backspacePin() {
+        this.pinBuffer = this.pinBuffer.slice(0, -1);
+        this.renderPinScreen();
+      },
+
+      triggerPhotoUpload(cuidadorId) {
+        const input = document.getElementById('photoFileInput');
+        input.value = '';
+        input.onchange = (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              const canvas = document.createElement('canvas');
+              const size = 240;
+              canvas.width = size;
+              canvas.height = size;
+              const ctx = canvas.getContext('2d');
+              const minSide = Math.min(img.width, img.height);
+              const sx = (img.width - minSide) / 2;
+              const sy = (img.height - minSide) / 2;
+              ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+              const base64 = canvas.toDataURL('image/jpeg', 0.82);
+
+              const target = this.state.cuidadores.find(c => Number(c.id) === Number(cuidadorId));
+              if (target) {
+                target.avatarBase64 = base64;
+                this.markPending('pendingCuidadores', Number(target.id));
+                this.saveState();
+                this.showToast(`Fotografia de ${target.nome} atualizada!`, 'success');
+                this.renderCurrentView();
+              }
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        };
+        input.click();
+      },
+
+      // --- PAINEL DA CUIDADORA (ACESSÍVEL E DIRETO) ---
+
+      renderCalendarioSemanaCuidadora(user) {
+        const diasSemanaNomes = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+        const inicioSemana = this.obterInicioSemanaAtual();
+        const hojeIso = this.formatarDataYMD(new Date());
+
+        const miniCal = diasSemanaNomes.map((diaNome, idx) => {
+          const d = new Date(inicioSemana.getFullYear(), inicioSemana.getMonth(), inicioSemana.getDate() + idx);
+          const dataIso = this.formatarDataYMD(d);
+          const isHoje = dataIso === hojeIso;
+
+          const turnosDia = this.state.pontos.filter(p =>
+            Number(p.cuidadorId) === Number(user.id) &&
+            p.status === 'fechado' &&
+            this.formatarDataYMD(new Date(p.entrada)) === dataIso
+          );
+          const totalHorasDia = turnosDia.reduce((acc, t) => acc + Number(t.totalHoras || 0), 0);
+
+          const temFolga = this.state.folgas.some(f =>
+            Number(f.cuidadorId) === Number(user.id) &&
+            f.data === dataIso
+          );
+
+          let badgeHtml = '<span class="text-[11px] text-gray-500 block mt-1">—</span>';
+          if (temFolga) {
+            badgeHtml = '<span class="text-[10px] px-1 py-0.5 rounded bg-sky-950 text-sky-300 font-extrabold block mt-1 border border-sky-500/40">Folga</span>';
+          } else if (totalHorasDia > 0) {
+            badgeHtml = `<span class="text-[10px] px-1 py-0.5 rounded bg-emerald-950 text-emerald-300 font-extrabold block mt-1 border border-emerald-500/40">${totalHorasDia % 1 === 0 ? totalHorasDia + 'h' : totalHorasDia.toFixed(1) + 'h'}</span>`;
+          }
+
+          return `
+            <div class="flex-1 py-2 px-1 rounded-2xl text-center border transition ${
+              isHoje
+                ? 'border-gold bg-[#211A12] shadow-[0_0_10px_rgba(197,160,89,0.2)]'
+                : 'border-[#27221E] bg-surface2'
+            }">
+              <p class="text-[11px] font-bold ${isHoje ? 'text-gold' : 'text-gray-300'}">${diaNome}</p>
+              <p class="text-sm text-white font-extrabold mt-0.5">${d.getDate()}</p>
+              ${badgeHtml}
+            </div>
+          `;
+        }).join('');
+
+        const folgasFuturas = (this.state.folgas || [])
+          .filter(f => f.data >= hojeIso)
+          .sort((a, b) => new Date(a.data) - new Date(b.data))
+          .slice(0, 5);
+
+        const listaFolgasEquipa = folgasFuturas.length > 0 ? folgasFuturas.map(f => {
+          const c = this.state.cuidadores.find(x => Number(x.id) === Number(f.cuidadorId));
+          const parts = f.data.split('-');
+          const dataFormatada = `${parts[2]}/${parts[1]}`;
+          const isMinha = c && Number(c.id) === Number(user.id);
+
+          return `
+            <div class="p-3 rounded-2xl bg-surface2 border border-[#27221E] flex items-center justify-between text-sm">
+              <div class="flex items-center gap-2.5">
+                <span class="text-lg">🏖️</span>
+                <div>
+                  <p class="font-bold ${isMinha ? 'text-gold' : 'text-white'}">
+                    ${escapeHtml(c ? c.nome : 'Cuidadora')} ${isMinha ? '<span class="text-xs text-gold font-normal">(Minha Folga)</span>' : ''}
+                  </p>
+                  <p class="text-xs text-gray-400">${escapeHtml(f.motivo || 'Folga')}</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-xl bg-black border border-gold/40 text-gold font-extrabold text-xs shrink-0">
+                ${dataFormatada}
+              </span>
+            </div>
+          `;
+        }).join('') : '<p class="text-sm text-gray-400 text-center py-2">Nenhuma folga marcada para os próximos dias.</p>';
+
+        return `
+          <div class="amoled-card rounded-3xl p-4 space-y-4">
+            <div class="flex items-center justify-between border-b border-[#24201C] pb-2.5">
+              <div>
+                <span class="text-xs uppercase tracking-widest text-gold font-bold">Escala Semanal</span>
+                <h4 class="text-base font-extrabold text-white">📅 A Minha Semana</h4>
+              </div>
+              <span class="text-xs text-gray-400 font-medium">Seg a Dom</span>
+            </div>
+
+            <div class="grid grid-cols-7 gap-1">
+              ${miniCal}
+            </div>
+
+            <div class="pt-2.5 border-t border-[#201C18] space-y-2.5">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-bold text-gold uppercase tracking-wider">Folgas da Equipa</p>
+                <span class="text-xs text-gray-400">Próximos dias</span>
+              </div>
+              <div class="space-y-2">
+                ${listaFolgasEquipa}
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      renderUserDashboard() {
+        if (this.activeTimerInterval) clearInterval(this.activeTimerInterval);
+        if (!this.currentUser) return this.renderHome();
+        if (this.currentUser.isLuca) return this.renderLucaDashboard();
+
+        const user = this.state.cuidadores.find(c => Number(c.id) === Number(this.currentUser.id));
+        if (!user) return this.logout();
+        this.currentUser = user;
+
+        document.getElementById('headerBackBtn').classList.remove('hidden');
+        const main = document.getElementById('mainView');
+
+        const turnoAberto = this.state.pontos.find(p => Number(p.cuidadorId) === Number(user.id) && p.status === 'aberto');
+        const resumoSemanal = this.calcularResumoSemanalCuidadora(user.id, 0);
+
+        main.innerHTML = `
+          <div class="space-y-5">
+            <!-- Cartão de Identificação + Ganho da Semana -->
+            <div class="amoled-card rounded-3xl p-4 space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5">
+                  <div class="relative shrink-0">
+                    <img src="${this.obterAvatarSrc(user)}"
+                         data-fallback-name="${escapeHtml(user.nome)}"
+                         onerror="app.fallbackAvatar(this)"
+                         class="w-16 h-16 rounded-full object-cover border-2 border-gold" />
+                    <button onclick="app.triggerPhotoUpload(${user.id})"
+                            title="Mudar a minha foto"
+                            class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-surface2 border border-gold text-xs flex items-center justify-center shadow-lg btn-active">
+                      📷
+                    </button>
+                  </div>
+                  <div>
+                    <h2 class="text-xl font-extrabold text-white leading-tight">Olá, ${escapeHtml(user.nome)}!</h2>
+                    <p class="text-xs text-gray-400 mt-0.5">${escapeHtml(user.cargo)}</p>
+                    ${user.isAdmin ? `
+                      <button onclick="document.getElementById('gestoraAdminPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' })"
+                              class="mt-1.5 px-2.5 py-1 rounded-full bg-gold/20 border border-gold/50 text-[11px] font-extrabold text-gold btn-active">
+                        👑 Ir para Gestão ↓
+                      </button>
+                    ` : ''}
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="text-xs uppercase tracking-wider text-gray-400 font-semibold">Esta Semana</p>
+                  <p class="text-2xl font-extrabold text-emerald-400 leading-tight">${this.formatarMoeda(resumoSemanal.totalReceber)}</p>
+                  <p class="text-xs text-gray-200 font-bold">${this.formatarHoras(resumoSemanal.totalHoras)} feitas</p>
+                </div>
+              </div>
+            </div>
+
+            ${turnoAberto ? this.renderTurnoAtivoCard(turnoAberto) : this.renderIniciarTurnoCard()}
+
+            <!-- Cartão Simples de Folga -->
+            <div class="amoled-card rounded-3xl p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="text-3xl shrink-0">🏖️</span>
+                <div>
+                  <h4 class="text-base font-extrabold text-white">Precisa de Folga?</h4>
+                  <p class="text-xs text-gray-300">Marque o dia para a equipa saber</p>
+                </div>
+              </div>
+              <button onclick="app.openFolgaModal(${user.id})"
+                      class="px-4 py-3 rounded-2xl bg-surface2 border border-gold/50 text-sm font-extrabold text-gold shrink-0 btn-active">
+                + Folga
+              </button>
+            </div>
+
+            <!-- A Minha Semana & Folgas -->
+            ${this.renderCalendarioSemanaCuidadora(user)}
+
+            <!-- Painel Avançado Exclusivo da Gestora -->
+            ${user.isAdmin ? this.renderPainelGestora() : ''}
+
+            <!-- Histórico Pessoal de Turnos -->
+            <div class="amoled-card rounded-3xl p-4 space-y-3">
+              <h3 class="text-sm font-extrabold text-gray-200 uppercase tracking-wider">🕒 Os Meus Turnos</h3>
+              ${this.renderListaTurnosPessoais(user.id)}
+            </div>
+          </div>
+        `;
+
+        if (turnoAberto) {
+          this.iniciarCronometroVivo(turnoAberto);
+        }
+      },
+
+      renderIniciarTurnoCard() {
+        const existeCasaSelecionada = this.state.casas.some(c => Number(c.id) === Number(this.selectedCasaId));
+        if (!existeCasaSelecionada && this.state.casas.length > 0) {
+          this.selectedCasaId = Number(this.state.casas[0].id);
+        }
+
+        return `
+          <div class="amoled-card rounded-3xl p-5 space-y-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-white">Onde vai trabalhar agora?</h3>
+              <p class="text-xs text-gray-300 mt-0.5">Escolha a casa e toque no botão verde abaixo</p>
+            </div>
+
+            <div class="space-y-3">
+              ${this.state.casas.map(casa => {
+                const selected = Number(this.selectedCasaId) === Number(casa.id);
+                const taxaCuidadora = this.obterValorHoraCuidadora(this.currentUser.id, casa.id);
+                return `
+                  <div onclick="app.selectCasa(${casa.id})"
+                       class="p-4 rounded-2xl border-2 transition cursor-pointer flex items-center justify-between gap-2 btn-active ${
+                         selected
+                           ? 'bg-[#18291C] border-emerald-400 shadow-[0_0_18px_rgba(16,185,129,0.2)]'
+                           : 'bg-surface2 border-[#2E2923] hover:border-gray-500'
+                       }">
+                    <div class="flex items-center gap-3.5">
+                      <span class="text-3xl shrink-0">${casa.icone}</span>
+                      <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                          <p class="text-base font-extrabold text-white">${escapeHtml(casa.nome)}</p>
+                          ${selected ? '<span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500 text-black font-extrabold">ESCOLHIDA</span>' : ''}
+                        </div>
+                        <p class="text-xs text-gray-300 mt-0.5">${escapeHtml(casa.horarioPadrao)}</p>
+                      </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                      <span class="text-base font-extrabold ${selected ? 'text-emerald-300' : 'text-gold'}">
+                        ${this.formatarMoeda(taxaCuidadora)}/h
+                      </span>
+                      <p class="text-xs text-gray-400">30m: ${this.formatarMoeda(taxaCuidadora / 2)}</p>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <button onclick="app.iniciarPlantao()"
+                    class="w-full py-5 rounded-2xl bg-gradient-to-r from-[#233827] to-[#3A5A40] border-2 border-emerald-400/50 text-white font-extrabold text-xl tracking-wide shadow-lg btn-active flex items-center justify-center gap-2.5">
+              <span>☀️ INICIAR PLANTÃO</span>
+            </button>
+          </div>
+        `;
+      },
+
+      renderTurnoAtivoCard(turno) {
+        const casa = this.state.casas.find(c => Number(c.id) === Number(turno.casaId));
+        const horaEntrada = new Date(turno.entrada).toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+        const dataEntrada = new Date(turno.entrada).toLocaleDateString('pt-PT', { day: '2-digit', month: '2-digit' });
+
+        return `
+          <div class="amoled-card rounded-3xl p-5 border-2 border-emerald-500/70 bg-[#0D1610] space-y-4 text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950 border border-emerald-400/50">
+              <span class="w-3 h-3 rounded-full bg-emerald-400 pulse-live"></span>
+              <span class="text-xs font-extrabold text-emerald-300 uppercase tracking-wider">Plantão a Decorrer</span>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-extrabold text-white">${escapeHtml(casa ? casa.paciente : 'Casa')}</h3>
+              <p class="text-sm text-gray-200 mt-1">Entrada às <strong class="text-white">${horaEntrada}</strong> (${dataEntrada})</p>
+              <p class="text-xs text-gray-400 mt-1">Pode fechar o telemóvel — o tempo continua guardado.</p>
+            </div>
+
+            <div class="py-4 px-4 rounded-2xl bg-black border border-[#25362A]">
+              <p id="liveTimerDisplay" class="font-mono text-4xl sm:text-5xl font-extrabold text-white tracking-wider">00:00:00</p>
+              <p id="liveEarningsDisplay" class="text-sm text-emerald-400 font-bold mt-2">A contar tempo...</p>
+            </div>
+
+            <button onclick="app.tentarEncerrarPlantao(${turno.id})"
+                    class="w-full py-5 rounded-2xl bg-gradient-to-r from-red-600 to-rose-700 border-2 border-rose-400/50 text-white font-extrabold text-xl tracking-wide shadow-lg btn-active flex items-center justify-center gap-2.5">
+              <span>🏁 TERMINAR TURNO</span>
+            </button>
+          </div>
+        `;
+      },
+
+      selectCasa(id) {
+        this.selectedCasaId = Number(id);
+        this.renderUserDashboard();
+      },
+
+      iniciarPlantao() {
+        if (this._actionLock || !this.currentUser) return;
+        const jaAberto = this.state.pontos.find(
+          p => Number(p.cuidadorId) === Number(this.currentUser.id) && p.status === 'aberto'
+        );
+        if (jaAberto) {
+          this.showToast('Já tem um plantão aberto neste momento!', 'warn');
+          this.renderUserDashboard();
+          return;
+        }
+
+        this._actionLock = true;
+        const novoPonto = {
+          id: Date.now(),
+          cuidadorId: Number(this.currentUser.id),
+          casaId: Number(this.selectedCasaId),
+          entrada: new Date().toISOString(),
+          saida: null,
+          totalHoras: 0,
+          status: 'aberto',
+          observacoes: ''
+        };
+        this.state.pontos.unshift(novoPonto);
+        this.markPending('pendingPontos', Number(novoPonto.id));
+        this.unmarkPending('pendingDeletedPontos', Number(novoPonto.id));
+        this.saveState();
+        this.renderUserDashboard();
+        this.showToast('Plantão iniciado! Bom trabalho.', 'success');
+        setTimeout(() => { this._actionLock = false; }, 500);
+      },
+
+      iniciarCronometroVivo(turno) {
+        const update = () => {
+          const elTimer = document.getElementById('liveTimerDisplay');
+          const elEarn = document.getElementById('liveEarningsDisplay');
+          if (!elTimer || !elEarn) return;
+
+          const diffMs = Math.max(0, Date.now() - new Date(turno.entrada).getTime());
+          const totalSec = Math.floor(diffMs / 1000);
+          const hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+          const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+          const secs = String(totalSec % 60).padStart(2, '0');
+          elTimer.textContent = `${hrs}:${mins}:${secs}`;
+
+          const minutosDecorridos = Math.floor(totalSec / 60);
+          const taxa = this.obterValorHoraCuidadora(turno.cuidadorId, turno.casaId);
+          const horasBloco = minutosDecorridos < 15 ? 0 : this.arredondarBlocosMeiaHora(minutosDecorridos);
+          const valorAtual = horasBloco * taxa;
+
+          elEarn.textContent = minutosDecorridos < 15
+            ? `Menos de 15 min (${minutosDecorridos} min decorridos)`
+            : `Contagem atual: ${this.formatarHoras(horasBloco)} → ${this.formatarMoeda(valorAtual)}`;
+        };
+        update();
+        this.activeTimerInterval = setInterval(update, 1000);
+      },
+
+      tentarEncerrarPlantao(pontoId) {
+        const ponto = this.state.pontos.find(p => Number(p.id) === Number(pontoId));
+        if (!ponto || ponto.status === 'fechado') return;
+
+        const agoraIso = new Date().toISOString();
+        const minutos = this.calcularDuracaoMinutos(ponto.entrada, agoraIso);
+
+        if (minutos < 15) {
+          this.openModal(`
+            <div class="text-center space-y-4">
+              <div class="text-4xl">⚠️</div>
+              <h3 class="text-xl font-extrabold text-white">Turno com apenas ${minutos} min</h3>
+              <p class="text-sm text-gray-200 leading-relaxed">
+                O plantão começou há menos de 15 minutos. Carregou sem querer ou quer confirmar um turno curto?
+              </p>
+              <div class="space-y-2.5 pt-2">
+                <button onclick="app.descartarTurnoCurto(${ponto.id})"
+                        class="w-full py-4 rounded-2xl bg-rose-950/90 border border-rose-500/60 text-rose-100 font-extrabold text-base btn-active">
+                  🗑️ Foi engano — Cancelar (0h)
+                </button>
+                <button onclick="app.confirmarEncerramento(${ponto.id}, 0.5)"
+                        class="w-full py-4 rounded-2xl bg-surface2 border border-gold/50 text-gold font-extrabold text-base btn-active">
+                  ⏱️ Contar Meia Hora (30 min)
+                </button>
+                <button onclick="app.confirmarEncerramento(${ponto.id}, 1.0)"
+                        class="w-full py-4 rounded-2xl bg-emerald-950/90 border border-emerald-500/50 text-emerald-200 font-extrabold text-base btn-active">
+                  ✅ Contar 1 Hora Cheia (1h)
+                </button>
+                <button onclick="app.closeModal()"
+                        class="w-full py-3.5 rounded-2xl text-sm font-bold text-gray-300 hover:text-white btn-active">
+                  ↩️ Voltar ao plantão (não fechar)
+                </button>
+              </div>
+            </div>
+          `);
+          return;
+        }
+
+        const horasCalculadas = this.arredondarBlocosMeiaHora(minutos);
+        this.confirmarEncerramento(ponto.id, horasCalculadas);
+      },
+
+      descartarTurnoCurto(pontoId) {
+        const id = Number(pontoId);
+        this.state.pontos = this.state.pontos.filter(p => Number(p.id) !== id);
+        this.unmarkPending('pendingPontos', id);
+        this.markPending('pendingDeletedPontos', id);
+        this.saveState();
+        this.closeModal();
+        this.showToast('Registo cancelado.', 'info');
+        this.renderUserDashboard();
+      },
+
+      confirmarEncerramento(pontoId, horasFinais) {
+        if (this._actionLock) return;
+        const id = Number(pontoId);
+        const ponto = this.state.pontos.find(p => Number(p.id) === id);
+        if (!ponto || ponto.status === 'fechado') return;
+
+        this._actionLock = true;
+        ponto.saida = new Date().toISOString();
+        ponto.totalHoras = Number(horasFinais);
+        ponto.status = 'fechado';
+        this.markPending('pendingPontos', id);
+        this.saveState();
+
+        const taxa = this.obterValorHoraCuidadora(ponto.cuidadorId, ponto.casaId);
+        const ganho = ponto.totalHoras * taxa;
+        const casa = this.state.casas.find(c => Number(c.id) === Number(ponto.casaId));
+
+        this.dispararCelebracao();
+
+        this.openModal(`
+          <div class="text-center space-y-4 py-2">
+            <div class="text-5xl">🌸</div>
+            <h3 class="text-2xl font-extrabold text-white">Missão Cumprida!</h3>
+            <p class="text-sm text-gray-300">${escapeHtml(casa ? casa.paciente : '')}</p>
+
+            <div class="p-4 rounded-2xl bg-black border border-emerald-500/50 space-y-1.5">
+              <p class="text-xs text-gray-400 uppercase font-bold">Tempo Registado</p>
+              <p class="text-3xl font-extrabold text-white">${this.formatarHoras(ponto.totalHoras)}</p>
+              <p class="text-2xl font-extrabold text-emerald-400 pt-1">+ ${this.formatarMoeda(ganho)}</p>
+            </div>
+
+            <button onclick="app.closeModal(); app.renderUserDashboard();"
+                    class="w-full py-4 rounded-2xl bg-gradient-to-r from-[#233827] to-[#3A5A40] border border-emerald-400/40 text-white font-extrabold text-base btn-active">
+              Concluir e Fechar ✨
+            </button>
+          </div>
+        `);
+        setTimeout(() => { this._actionLock = false; }, 500);
+      },
+
+      toggleMostrarTodosTurnos() {
+        this.showAllPersonalShifts = !this.showAllPersonalShifts;
+        this.renderUserDashboard();
+      },
+
+      renderListaTurnosPessoais(cuidadorId) {
+        const todos = this.state.pontos.filter(p => Number(p.cuidadorId) === Number(cuidadorId) && p.status === 'fechado');
+        if (todos.length === 0) {
+          return `<p class="text-sm text-gray-400 text-center py-4">Ainda não há turnos fechados registados.</p>`;
+        }
+
+        const lista = this.showAllPersonalShifts ? todos : todos.slice(0, 8);
+        return `
+          <div class="space-y-2.5">
+            ${lista.map(p => {
+              const casa = this.state.casas.find(c => Number(c.id) === Number(p.casaId));
+              const taxa = this.obterValorHoraCuidadora(p.cuidadorId, p.casaId);
+              const valor = Number(p.totalHoras) * taxa;
+              const d = new Date(p.entrada);
+              const dataStr = d.toLocaleDateString('pt-PT', { day: '2-digit', month: '2-digit' });
+              const hIn = d.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+              const hOut = p.saida ? new Date(p.saida).toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' }) : '--:--';
+
+              return `
+                <div class="p-3.5 rounded-2xl bg-surface2 border border-[#27221E] flex items-center justify-between gap-3">
+                  <div>
+                    <p class="text-sm font-extrabold text-white">${casa ? casa.icone + ' ' + escapeHtml(casa.paciente) : 'Casa'}</p>
+                    <p class="text-xs text-gray-300 mt-0.5">${dataStr} • ${hIn} às ${hOut}</p>
+                    ${p.observacoes ? `<p class="text-xs text-gold italic mt-0.5">${escapeHtml(p.observacoes)}</p>` : ''}
+                  </div>
+                  <div class="text-right shrink-0">
+                    <p class="text-base font-extrabold text-emerald-400">${this.formatarMoeda(valor)}</p>
+                    <p class="text-xs text-gray-300 font-bold">${this.formatarHoras(p.totalHoras)}</p>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+
+            ${todos.length > 8 ? `
+              <button onclick="app.toggleMostrarTodosTurnos()"
+                      class="w-full py-3 rounded-2xl bg-surface2 border border-[#332D26] text-sm font-bold text-gold btn-active">
+                ${this.showAllPersonalShifts ? 'Mostrar apenas os últimos 8' : `Ver todos os turnos (${todos.length})`}
+              </button>
+            ` : ''}
+          </div>
+        `;
+      },
+
+      // --- CÁLCULOS SEMANAIS (POR SEMANA SELECIONADA) ---
+
+      calcularResumoSemanalCuidadora(cuidadorId, offsetSemanas = 0) {
+        const { inicio, fimExclusivo } = this.obterIntervaloSemana(offsetSemanas);
+        const startMs = inicio.getTime();
+        const endMs = fimExclusivo.getTime();
+
+        const turnos = this.state.pontos.filter(p => {
+          if (Number(p.cuidadorId) !== Number(cuidadorId) || p.status !== 'fechado') return false;
+          const tMs = new Date(p.entrada).getTime();
+          return tMs >= startMs && tMs < endMs;
+        });
+
+        let totalHoras = 0;
+        let totalReceber = 0;
+        turnos.forEach(t => {
+          const h = Number(t.totalHoras || 0);
+          const taxa = this.obterValorHoraCuidadora(t.cuidadorId, t.casaId);
+          totalHoras += h;
+          totalReceber += h * taxa;
+        });
+        return { totalHoras, totalReceber, turnos };
+      },
+
+      calcularFechoGeralSemana(offsetSemanas = this.semanaOffset) {
+        const { inicio, fimExclusivo, domingo } = this.obterIntervaloSemana(offsetSemanas);
+        const startMs = inicio.getTime();
+        const endMs = fimExclusivo.getTime();
+
+        const turnosSemana = this.state.pontos.filter(p => {
+          if (p.status !== 'fechado') return false;
+          const tMs = new Date(p.entrada).getTime();
+          return tMs >= startMs && tMs < endMs;
+        });
+
+        const porCasa = this.state.casas.map(casa => {
+          const ts = turnosSemana.filter(t => Number(t.casaId) === Number(casa.id));
+          const horas = ts.reduce((acc, x) => acc + Number(x.totalHoras || 0), 0);
+          const totalCobrar = horas * Number(casa.valorCliente);
+          return { ...casa, horas, totalCobrar, turnos: ts };
+        });
+
+        const porCuidadora = this.state.cuidadores.map(c => {
+          const ts = turnosSemana.filter(t => Number(t.cuidadorId) === Number(c.id));
+          let horas = 0;
+          let totalPagar = 0;
+          ts.forEach(t => {
+            const h = Number(t.totalHoras || 0);
+            horas += h;
+            totalPagar += h * this.obterValorHoraCuidadora(c.id, t.casaId);
+          });
+          return { ...c, horas, totalPagar, turnos: ts };
+        });
+
+        const faturacaoTotal = porCasa.reduce((a, b) => a + b.totalCobrar, 0);
+        const pagamentoOutras = porCuidadora.filter(c => !c.isAdmin).reduce((a, b) => a + b.totalPagar, 0);
+        const admins = porCuidadora.filter(c => c.isAdmin);
+        const ganhoProprioGestora = admins.reduce((a, b) => a + b.totalPagar, 0);
+        const horasPropriasGestora = admins.reduce((a, b) => a + b.horas, 0);
+        const lucroLiquidoGestora = faturacaoTotal - pagamentoOutras;
+        const margemGestaoGestora = lucroLiquidoGestora - ganhoProprioGestora;
+
+        return {
+          inicio,
+          domingo,
+          turnosSemana,
+          porCasa,
+          porCuidadora,
+          faturacaoTotal,
+          pagamentoOutras,
+          ganhoProprioGestora,
+          horasPropriasGestora,
+          margemGestaoGestora,
+          lucroLiquidoGestora
+        };
+      },
+
+      changeSemanaOffset(delta) {
+        if (delta === 'reset') this.semanaOffset = 0;
+        else this.semanaOffset += Number(delta);
+        this.renderCurrentView();
+      },
+
+      setAdminTab(tab) {
+        this.adminTab = tab;
+        this.renderCurrentView();
+      },
+
+      togglePagamentoStatus(chave) {
+        if (!this.state.pagamentos) this.state.pagamentos = {};
+        this.state.pagamentos[chave] = !this.state.pagamentos[chave];
+        this.markPending('pendingPagamentos', chave);
+        this.saveState();
+        this.renderCurrentView();
+      },
+
+      // --- PAINEL DE GESTÃO (ADMIN) ---
+
+      renderMonitoramentoAoVivo() {
+        const ativos = this.state.pontos.filter(p => p.status === 'aberto');
+        if (ativos.length === 0) {
+          return `
+            <div class="p-3 rounded-2xl bg-black/70 border border-[#24201C] flex items-center justify-between text-xs text-gray-400">
+              <span>📡 Nenhuma cuidadora em plantão agora</span>
+              <span class="text-[11px] text-gray-500">Tempo real</span>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="p-3.5 rounded-2xl bg-emerald-950/25 border border-emerald-500/40 space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 pulse-live"></span>
+              <p class="text-xs font-extrabold text-emerald-300 uppercase tracking-wider">Em Plantão Agora (${ativos.length})</p>
+            </div>
+            <div class="space-y-1.5">
+              ${ativos.map(s => {
+                const c = this.state.cuidadores.find(x => Number(x.id) === Number(s.cuidadorId));
+                const casa = this.state.casas.find(k => Number(k.id) === Number(s.casaId));
+                const hIn = new Date(s.entrada).toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+                return `
+                  <div class="flex items-center justify-between text-xs bg-black/60 px-3 py-2 rounded-xl border border-emerald-500/20">
+                    <div>
+                      <span class="font-extrabold text-white">${escapeHtml(c ? c.nome : 'Cuidadora')}</span>
+                      <span class="text-gray-300"> • ${escapeHtml(casa ? casa.paciente : '')}</span>
+                    </div>
+                    <span class="text-emerald-300 font-bold shrink-0">desde ${hIn} (${this.formatarTempoDecorridoCurto(s.entrada)})</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      },
+
+      renderPainelGestora() {
+        const fecho = this.calcularFechoGeralSemana(this.semanaOffset);
+
+        return `
+          <div id="gestoraAdminPanel" class="amoled-card-elevated rounded-3xl p-4 space-y-4 border-gold/50">
+            <div class="flex items-center justify-between gap-2 border-b border-[#2C2620] pb-3">
+              <div>
+                <span class="text-xs uppercase tracking-widest text-gold font-bold">Administração</span>
+                <h3 class="text-lg font-extrabold text-white">Painel da Gestora</h3>
+              </div>
+              <button onclick="app.copiarRelatorioWhatsApp()"
+                      class="px-3.5 py-2.5 rounded-2xl bg-emerald-950 border border-emerald-500/60 text-emerald-200 text-xs font-extrabold btn-active shrink-0">
+                📲 Fecho Geral Zap
+              </button>
+            </div>
+
+            ${this.renderMonitoramentoAoVivo()}
+
+            <div class="grid grid-cols-4 gap-1.5 bg-black p-1.5 rounded-2xl border border-[#25211D] text-xs font-extrabold">
+              <button onclick="app.setAdminTab('resumo')"
+                      class="py-2.5 rounded-xl transition btn-active ${this.adminTab === 'resumo' ? 'bg-gold text-black' : 'text-gray-300'}">
+                💶 Fecho
+              </button>
+              <button onclick="app.setAdminTab('override')"
+                      class="py-2.5 rounded-xl transition btn-active ${this.adminTab === 'override' ? 'bg-gold text-black' : 'text-gray-300'}">
+                🛠️ Override
+              </button>
+              <button onclick="app.setAdminTab('folgas')"
+                      class="py-2.5 rounded-xl transition btn-active ${this.adminTab === 'folgas' ? 'bg-gold text-black' : 'text-gray-300'}">
+                🏖️ Folgas
+              </button>
+              <button onclick="app.setAdminTab('equipa')"
+                      class="py-2.5 rounded-xl transition btn-active ${this.adminTab === 'equipa' ? 'bg-gold text-black' : 'text-gray-300'}">
+                👩‍⚕️ Equipa
+              </button>
+            </div>
+
+            ${this.adminTab === 'resumo' ? this.renderAdminTabResumo(fecho) : ''}
+            ${this.adminTab === 'override' ? this.renderAdminTabOverride() : ''}
+            ${this.adminTab === 'folgas' ? this.renderAdminTabFolgas() : ''}
+            ${this.adminTab === 'equipa' ? this.renderAdminTabEquipa() : ''}
+          </div>
+        `;
+      },
+
+      renderAdminTabResumo(fecho) {
+        const inicioSemanaStr = this.formatarDataYMD(fecho.inicio);
+        const inicioTxt = this.formatarDataCurta(fecho.inicio);
+        const fimTxt = this.formatarDataCurta(fecho.domingo);
+
+        const totalCasas = fecho.porCasa.length;
+        const casasPagas = fecho.porCasa.filter(c => this.state.pagamentos && this.state.pagamentos[`casa_${c.id}_${inicioSemanaStr}`]).length;
+        const cuidadorasPagas = fecho.porCuidadora.filter(c => !c.isAdmin && this.state.pagamentos && this.state.pagamentos[`cuid_${c.id}_${inicioSemanaStr}`]).length;
+        const totalCuidadorasRepasse = fecho.porCuidadora.filter(c => !c.isAdmin).length;
+
+        return `
+          <div class="space-y-4">
+            <!-- Navegador de Semanas -->
+            <div class="p-2.5 rounded-2xl bg-black border border-[#2C2620] flex items-center justify-between gap-2">
+              <button onclick="app.changeSemanaOffset(-1)"
+                      class="px-3.5 py-2.5 rounded-xl bg-surface2 border border-[#38312A] text-white font-extrabold text-sm btn-active">
+                ◀
+              </button>
+              <div class="text-center">
+                <p class="text-sm font-extrabold text-white">${inicioTxt} a ${fimTxt}</p>
+                <div class="flex items-center justify-center gap-2 mt-0.5">
+                  <span class="text-xs font-bold ${this.semanaOffset === 0 ? 'text-emerald-400' : 'text-gold'}">
+                    ${this.obterLabelSemana(this.semanaOffset)}
+                  </span>
+                  ${this.semanaOffset !== 0 ? `
+                    <button onclick="app.changeSemanaOffset('reset')" class="text-[11px] px-2 py-0.5 rounded-full bg-gold/20 text-gold border border-gold/40 font-bold">
+                      Ir para Hoje
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+              <button onclick="app.changeSemanaOffset(1)"
+                      class="px-3.5 py-2.5 rounded-xl bg-surface2 border border-[#38312A] text-white font-extrabold text-sm btn-active">
+                ▶
+              </button>
+            </div>
+
+            <!-- Resumo Financeiro da Semana -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="p-3.5 rounded-2xl bg-black border border-[#2C2620]">
+                <p class="text-xs text-gray-400 font-semibold">Cobrar às Famílias</p>
+                <p class="text-xl font-extrabold text-white mt-0.5">${this.formatarMoeda(fecho.faturacaoTotal)}</p>
+                <p class="text-xs text-emerald-400 font-bold mt-1">Recebido: ${casasPagas}/${totalCasas}</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-black border border-[#2C2620]">
+                <p class="text-xs text-gray-400 font-semibold">Pagar à Equipa</p>
+                <p class="text-xl font-extrabold text-magnolia mt-0.5">${this.formatarMoeda(fecho.pagamentoOutras)}</p>
+                <p class="text-xs text-gray-300 font-bold mt-1">Pago: ${cuidadorasPagas}/${totalCuidadorasRepasse}</p>
+              </div>
+            </div>
+
+            <!-- Card Destaque Gestora (Turnos vs Margem) -->
+            <div class="p-4 rounded-2xl bg-[#0D1912] border border-emerald-500/50 space-y-2">
+              <div class="flex items-center justify-between">
+                <p class="text-xs text-emerald-300 uppercase font-extrabold tracking-wider">Total da Gestora na Semana</p>
+                <p class="text-2xl font-extrabold text-emerald-400">${this.formatarMoeda(fecho.lucroLiquidoGestora)}</p>
+              </div>
+              <div class="pt-2 border-t border-emerald-500/20 flex items-center justify-between text-xs text-gray-200">
+                <span>Seus turnos (${this.formatarHoras(fecho.horasPropriasGestora)}): <strong class="text-white">${this.formatarMoeda(fecho.ganhoProprioGestora)}</strong></span>
+                <span>Margem gestão: <strong class="text-emerald-300">+${this.formatarMoeda(fecho.margemGestaoGestora)}</strong></span>
+              </div>
+            </div>
+
+            <!-- 1. A Cobrar de Cada Família -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-extrabold text-gold uppercase tracking-wider">1. A Cobrar de Cada Família</p>
+                <span class="text-[11px] text-gray-400">Zap individual ou confirmar</span>
+              </div>
+              ${fecho.porCasa.map(c => {
+                const chave = `casa_${c.id}_${inicioSemanaStr}`;
+                const pago = this.state.pagamentos && this.state.pagamentos[chave];
+                return `
+                  <div class="p-3.5 rounded-2xl bg-black border border-[#28231E] space-y-2.5">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <p class="text-sm font-extrabold text-white">${c.icone} ${escapeHtml(c.paciente)}</p>
+                        <p class="text-xs text-gray-300">${this.formatarHoras(c.horas)} × ${this.formatarMoeda(c.valorCliente)}/h</p>
+                      </div>
+                      <p class="text-base font-extrabold text-white">${this.formatarMoeda(c.totalCobrar)}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <button type="button" onclick="app.copiarRelatorioCasa(${c.id})"
+                              class="flex-1 py-2.5 rounded-xl bg-surface2 border border-[#38312A] text-xs font-bold text-gray-200 btn-active">
+                        📲 Zap Família
+                      </button>
+                      <button type="button" onclick="app.togglePagamentoStatus('${chave}')"
+                              class="flex-1 py-2.5 rounded-xl text-xs font-extrabold btn-active border transition ${
+                                pago
+                                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50'
+                                  : 'bg-amber-500/15 text-amber-300 border-amber-500/40'
+                              }">
+                        ${pago ? '✅ Recebido' : '⏳ A Cobrar'}
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- 2. Pagamento às Cuidadoras -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-extrabold text-magnolia uppercase tracking-wider">2. Pagamento às Cuidadoras</p>
+              </div>
+              ${fecho.porCuidadora.map(c => {
+                const chave = `cuid_${c.id}_${inicioSemanaStr}`;
+                const pago = this.state.pagamentos && this.state.pagamentos[chave];
+                return `
+                  <div class="p-3.5 rounded-2xl bg-black border border-[#28231E] space-y-2.5">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <p class="text-sm font-extrabold text-white">${escapeHtml(c.nome)} ${c.isAdmin ? '<span class="text-xs text-gold font-normal">(Gestora)</span>' : ''}</p>
+                        <p class="text-xs text-gray-300">${this.formatarHoras(c.horas)} nesta semana</p>
+                      </div>
+                      <p class="text-base font-extrabold text-emerald-400">${this.formatarMoeda(c.totalPagar)}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <button type="button" onclick="app.copiarRelatorioCuidadora(${c.id})"
+                              class="flex-1 py-2.5 rounded-xl bg-surface2 border border-[#38312A] text-xs font-bold text-gray-200 btn-active">
+                        📲 Zap Extrato
+                      </button>
+                      ${!c.isAdmin ? `
+                        <button type="button" onclick="app.togglePagamentoStatus('${chave}')"
+                                class="flex-1 py-2.5 rounded-xl text-xs font-extrabold btn-active border transition ${
+                                  pago
+                                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50'
+                                    : 'bg-amber-500/15 text-amber-300 border-amber-500/40'
+                                }">
+                          ${pago ? '✅ Pago' : '⏳ A Pagar'}
+                        </button>
+                      ` : '<div class="flex-1 py-2.5 text-center rounded-xl bg-surface2/60 text-xs text-gray-400 font-bold">Ganho Próprio</div>'}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      },
+
+      // --- ABA OVERRIDE (GESTORA & DEV) ---
+
+      setOverrideFilter(field, value) {
+        if (field === 'cuidador') this.overrideFilterCuidador = value;
+        if (field === 'periodo') this.overrideFilterPeriodo = value;
+        this.renderCurrentView();
+      },
+
+      renderAdminTabOverride() {
+        const { inicio, fimExclusivo, domingo } = this.obterIntervaloSemana(this.semanaOffset);
+        const startMs = inicio.getTime();
+        const endMs = fimExclusivo.getTime();
+        const limite30d = Date.now() - 30 * 86400000;
+
+        let filtrados = this.state.pontos.filter(p => {
+          if (this.overrideFilterCuidador !== 'all' && Number(p.cuidadorId) !== Number(this.overrideFilterCuidador)) {
+            return false;
+          }
+          const tMs = new Date(p.entrada).getTime();
+          if (this.overrideFilterPeriodo === 'semana') {
+            return tMs >= startMs && tMs < endMs;
+          }
+          if (this.overrideFilterPeriodo === '30d') {
+            return tMs >= limite30d;
+          }
+          return true;
+        });
+
+        const totalFiltrados = filtrados.length;
+        const visiveis = filtrados.slice(0, this.overrideShowLimit);
+
+        return `
+          <div class="space-y-4">
+            <!-- Ações Rápidas -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="app.openOverrideModal()"
+                      class="py-3.5 px-3 rounded-2xl bg-gold text-black font-extrabold text-xs sm:text-sm btn-active">
+                + Inserir 1 Turno
+              </button>
+              <button onclick="app.openMultiOverrideModal()"
+                      class="py-3.5 px-3 rounded-2xl bg-surface2 border border-gold/60 text-gold font-extrabold text-xs sm:text-sm btn-active">
+                📅 Vários Dias
+              </button>
+            </div>
+
+            <!-- Filtros -->
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <select onchange="app.setOverrideFilter('cuidador', this.value)"
+                      class="p-2.5 rounded-xl bg-black border border-[#2E2923] text-white font-bold">
+                <option value="all" ${this.overrideFilterCuidador === 'all' ? 'selected' : ''}>Todas as cuidadoras</option>
+                ${this.state.cuidadores.map(c => `
+                  <option value="${c.id}" ${String(this.overrideFilterCuidador) === String(c.id) ? 'selected' : ''}>${escapeHtml(c.nome)}</option>
+                `).join('')}
+              </select>
+
+              <select onchange="app.setOverrideFilter('periodo', this.value)"
+                      class="p-2.5 rounded-xl bg-black border border-[#2E2923] text-white font-bold">
+                <option value="semana" ${this.overrideFilterPeriodo === 'semana' ? 'selected' : ''}>
+                  Semana (${this.formatarDataCurta(inicio)}–${this.formatarDataCurta(domingo)})
+                </option>
+                <option value="30d" ${this.overrideFilterPeriodo === '30d' ? 'selected' : ''}>Últimos 30 dias</option>
+                <option value="todos" ${this.overrideFilterPeriodo === 'todos' ? 'selected' : ''}>Todos (${this.state.pontos.length})</option>
+              </select>
+            </div>
+
+            ${this.overrideFilterPeriodo === 'semana' ? `
+              <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-black border border-[#28231E] text-xs">
+                <button onclick="app.changeSemanaOffset(-1)" class="px-2.5 py-1 rounded-lg bg-surface2 text-white font-extrabold btn-active">◀ Sem. ant.</button>
+                <span class="font-bold text-gold">${this.obterLabelSemana(this.semanaOffset)}</span>
+                <button onclick="app.changeSemanaOffset(1)" class="px-2.5 py-1 rounded-lg bg-surface2 text-white font-extrabold btn-active">Sem. próx. ▶</button>
+              </div>
+            ` : ''}
+
+            <!-- Lista -->
+            <div class="space-y-2.5">
+              <p class="text-xs font-bold text-gray-300 uppercase tracking-wider">
+                Registos (${totalFiltrados})
+              </p>
+              ${visiveis.length === 0 ? `<p class="text-sm text-gray-400 text-center py-4">Nenhum turno encontrado neste filtro.</p>` : ''}
+              ${visiveis.map(p => {
+                const cuidador = this.state.cuidadores.find(c => Number(c.id) === Number(p.cuidadorId));
+                const casa = this.state.casas.find(c => Number(c.id) === Number(p.casaId));
+                const dIn = new Date(p.entrada);
+                const dOut = p.saida ? new Date(p.saida) : null;
+                const dataStr = dIn.toLocaleDateString('pt-PT', { day: '2-digit', month: '2-digit' });
+                const hIn = dIn.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+                const hOut = dOut ? dOut.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' }) : 'EM ABERTO';
+                const valorPago = Number(p.totalHoras || 0) * this.obterValorHoraCuidadora(p.cuidadorId, p.casaId);
+
+                return `
+                  <div class="p-3.5 rounded-2xl bg-black border ${p.status === 'aberto' ? 'border-emerald-500/60' : 'border-[#28231E]'} space-y-2.5 text-xs">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <p class="text-sm font-extrabold text-white">
+                          ${escapeHtml(cuidador ? cuidador.nome : 'Cuidadora')} → ${escapeHtml(casa ? casa.paciente : 'Casa')}
+                        </p>
+                        <p class="text-xs text-gray-300 mt-0.5">
+                          ${dataStr} • ${hIn} até ${hOut}
+                          ${p.status === 'aberto'
+                            ? '<span class="ml-1 px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">ATIVO</span>'
+                            : ` • <strong class="text-white">${this.formatarHoras(p.totalHoras)}</strong> (<span class="text-emerald-400">${this.formatarMoeda(valorPago)}</span>)`}
+                        </p>
+                        ${p.observacoes ? `<p class="text-xs text-gold mt-0.5">${escapeHtml(p.observacoes)}</p>` : ''}
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <button onclick="app.openOverrideModal(${p.id})"
+                              class="flex-1 py-2 rounded-xl bg-surface2 border border-gold/40 text-gold font-bold btn-active">
+                        ✏️ Editar
+                      </button>
+                      <button onclick="app.duplicarTurnoModal(${p.id})"
+                              class="flex-1 py-2 rounded-xl bg-surface2 border border-[#38312A] text-gray-200 font-bold btn-active">
+                        📋 Duplicar
+                      </button>
+                      <button onclick="app.apagarTurno(${p.id})"
+                              class="px-3.5 py-2 rounded-xl bg-rose-950/70 border border-rose-500/40 text-rose-200 font-bold btn-active">
+                        🗑️
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+
+              ${totalFiltrados > visiveis.length ? `
+                <button onclick="app.overrideShowLimit += 50; app.renderCurrentView();"
+                        class="w-full py-3 rounded-2xl bg-surface2 border border-[#38312A] text-xs font-bold text-gold btn-active">
+                  Carregar mais (${totalFiltrados - visiveis.length} restantes)
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      },
+
+      toLocalInputValue(isoOrDate) {
+        const d = isoOrDate ? new Date(isoOrDate) : new Date();
+        const pad = n => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      },
+
+      verificarSobreposicaoTurno(cuidadorId, inicioIso, fimIso, ignorarPontoId = null) {
+        const s1 = new Date(inicioIso).getTime();
+        const e1 = new Date(fimIso).getTime();
+        if (isNaN(s1) || isNaN(e1) || e1 <= s1) return [];
+        return this.state.pontos.filter(p => {
+          if (ignorarPontoId && Number(p.id) === Number(ignorarPontoId)) return false;
+          if (Number(p.cuidadorId) !== Number(cuidadorId)) return false;
+          const s2 = new Date(p.entrada).getTime();
+          const e2 = p.saida ? new Date(p.saida).getTime() : Date.now();
+          return s1 < e2 && s2 < e1;
+        });
+      },
+
+      duplicarTurnoModal(pontoId) {
+        const base = this.state.pontos.find(p => Number(p.id) === Number(pontoId));
+        if (!base) return;
+        this.openOverrideModal(null, base);
+      },
+
+      openOverrideModal(pontoId = null, template = null) {
+        const editando = pontoId ? this.state.pontos.find(p => Number(p.id) === Number(pontoId)) : null;
+        const ref = editando || template;
+
+        const defaultStart = ref ? this.toLocalInputValue(ref.entrada) : this.toLocalInputValue(new Date(Date.now() - 3600000));
+        const defaultEnd = ref && ref.saida ? this.toLocalInputValue(ref.saida) : this.toLocalInputValue(new Date());
+        const defaultHoras = ref ? Number(ref.totalHoras) : 1.0;
+
+        this.openModal(`
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-[#2B2620] pb-2.5">
+              <h3 class="text-base font-extrabold text-white">
+                ${editando ? '✏️ Editar Turno' : (template ? '📋 Duplicar Turno' : '🛠️ Inserir Turno Manual')}
+              </h3>
+              <button onclick="app.closeModal()" class="text-gray-400 text-lg px-2">✕</button>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <div>
+                <label class="block text-gray-300 mb-1 font-bold">Cuidadora</label>
+                <select id="ovCuidador" onchange="app.atualizarPreviewOverride()"
+                        class="w-full p-3 rounded-xl bg-black border border-[#2E2923] text-white text-sm font-bold">
+                  ${this.state.cuidadores.map(c => `
+                    <option value="${c.id}" ${ref && Number(ref.cuidadorId) === Number(c.id) ? 'selected' : ''}>${escapeHtml(c.nome)}</option>
+                  `).join('')}
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-gray-300 mb-1 font-bold">Casa / Paciente</label>
+                <select id="ovCasa" onchange="app.atualizarPreviewOverride()"
+                        class="w-full p-3 rounded-xl bg-black border border-[#2E2923] text-white text-sm font-bold">
+                  ${this.state.casas.map(c => `
+                    <option value="${c.id}" ${ref && Number(ref.casaId) === Number(c.id) ? 'selected' : ''}>${escapeHtml(c.paciente)}</option>
+                  `).join('')}
+                </select>
+              </div>
+
+              <div class="grid grid-cols-1 gap-2.5">
+                <div>
+                  <label class="block text-gray-300 mb-1 font-bold">Data e Hora de Entrada</label>
+                  <input type="datetime-local" id="ovEntrada" value="${defaultStart}"
+                         onchange="app.recalcularPreviewOverride()"
+                         class="w-full p-3 rounded-xl bg-black border border-[#2E2923] text-white text-sm" />
+                </div>
+                <div>
+                  <label class="block text-gray-300 mb-1 font-bold">Data e Hora de Saída</label>
+                  <input type="datetime-local" id="ovSaida" value="${defaultEnd}"
+                         onchange="app.recalcularPreviewOverride()"
+                         class="w-full p-3 rounded-xl bg-black border border-[#2E2923] text-white text-sm" />
+                </div>
+              </div>
+
+              <div id="ovOverlapWarning" class="hidden p-3 rounded-xl bg-amber-950/70 border border-amber-500/50 text-amber-200 text-xs font-semibold"></div>
+
+              <div class="p-3.5 rounded-2xl bg-black border border-gold/40 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-gray-200 font-bold">Horas a Contar (0.5 = 30m):</span>
+                  <button type="button" onclick="app.recalcularPreviewOverride()" class="text-xs text-gold underline font-bold">
+                    Calcular pelo horário
+                  </button>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="app.ajustarInputHorasOverride(-0.5)"
+                          class="px-4 py-3 rounded-xl bg-surface2 border border-gray-600 font-extrabold text-sm btn-active">-0.5h</button>
+                  <input type="number" step="0.5" min="0" id="ovHoras" value="${defaultHoras}"
+                         oninput="app.atualizarPreviewOverride()"
+                         class="w-full p-2.5 rounded-xl bg-surface2 text-center text-xl font-extrabold text-emerald-400 border border-[#332D26]" />
+                  <button type="button" onclick="app.ajustarInputHorasOverride(0.5)"
+                          class="px-4 py-3 rounded-xl bg-surface2 border border-gray-600 font-extrabold text-sm btn-active">+0.5h</button>
+                </div>
+                <p id="ovValorPreview" class="text-xs text-center text-emerald-300 font-bold"></p>
+              </div>
+
+              <div>
+                <label class="block text-gray-300 mb-1 font-bold">Observação (Opcional)</label>
+                <input type="text" id="ovObs" value="${editando ? escapeHtml(editando.observacoes || '') : (template ? escapeHtml(template.observacoes || '') : 'Ajuste manual')}"
+                       placeholder="Ex.: Esqueceu de bater ponto / Compensou autocarro"
+                       class="w-full p-3 rounded-xl bg-black border border-[#2E2923] text-white text-sm" />
+              </div>
+            </div>
+
+            <button onclick="app.salvarOverride(${editando ? editando.id : 'null'})"
+                    class="w-full py-4 rounded-2xl bg-gold text-black font-extrabold text-base btn-active">
+              💾 Salvar Turno
+            </button>
+          </div>
+        `);
+
+        this._editingPontoId = editando ? editando.id : null;
+        if (!editando && !template) {
+          this.recalcularPreviewOverride();
+        } else {
+          this.atualizarPreviewOverride(this._editingPontoId);
+        }
+      },
+
+      recalcularPreviewOverride() {
+        const elIn = document.getElementById('ovEntrada');
+        const elOut = document.getElementById('ovSaida');
+        const elHoras = document.getElementById('ovHoras');
+        if (!elIn || !elOut || !elHoras || !elIn.value || !elOut.value) return;
+
+        const mins = this.calcularDuracaoMinutos(new Date(elIn.value).toISOString(), new Date(elOut.value).toISOString());
+        elHoras.value = this.arredondarBlocosMeiaHora(mins);
+        this.atualizarPreviewOverride(this._editingPontoId || null);
+      },
+
+      ajustarInputHorasOverride(delta) {
+        const elHoras = document.getElementById('ovHoras');
+        if (!elHoras) return;
+        const atual = Number(elHoras.value || 0);
+        elHoras.value = Math.max(0, Math.round((atual + delta) * 2) / 2);
+        this.atualizarPreviewOverride(this._editingPontoId || null);
+      },
+
+      atualizarPreviewOverride(ignorarId = this._editingPontoId) {
+        const cuidadorId = Number(document.getElementById('ovCuidador')?.value || 1);
+        const casaId = Number(document.getElementById('ovCasa')?.value || 1);
+        const horas = Number(document.getElementById('ovHoras')?.value || 0);
+        const elIn = document.getElementById('ovEntrada')?.value;
+        const elOut = document.getElementById('ovSaida')?.value;
+        const previewEl = document.getElementById('ovValorPreview');
+        const warnEl = document.getElementById('ovOverlapWarning');
+
+        if (previewEl) {
+          const casa = this.state.casas.find(c => Number(c.id) === casaId);
+          const taxaCuid = this.obterValorHoraCuidadora(cuidadorId, casaId);
+          const valCli = horas * Number(casa ? casa.valorCliente : 6);
+          const valCuid = horas * taxaCuid;
+          previewEl.textContent = `Família: ${this.formatarMoeda(valCli)} • Cuidadora: ${this.formatarMoeda(valCuid)}`;
+        }
+
+        if (warnEl && elIn && elOut) {
+          const conflitos = this.verificarSobreposicaoTurno(
+            cuidadorId,
+            new Date(elIn).toISOString(),
+            new Date(elOut).toISOString(),
+            ignorarId
+          );
+          if (conflitos.length > 0) {
+            warnEl.classList.remove('hidden');
+            warnEl.textContent = `⚠️ Atenção: esta cuidadora já tem ${conflitos.length} turno(s) que cruzam este horário.`;
+          } else {
+            warnEl.classList.add('hidden');
+          }
+        }
+      },
+
+      salvarOverride(pontoId) {
+        const cuidadorId = Number(document.getElementById('ovCuidador').value);
+        const casaId = Number(document.getElementById('ovCasa').value);
+        const entradaVal = document.getElementById('ovEntrada').value;
+        const saidaVal = document.getElementById('ovSaida').value;
+        const totalHoras = Number(document.getElementById('ovHoras').value || 0);
+        const observacoes = document.getElementById('ovObs').value.trim();
+
+        if (!entradaVal || !saidaVal) {
+          this.showToast('Preencha a data/hora de entrada e de saída.', 'warn');
+          return;
+        }
+        const dIn = new Date(entradaVal);
+        const dOut = new Date(saidaVal);
+        if (dOut.getTime() <= dIn.getTime()) {
+          this.showToast('A saída deve ser depois da entrada.', 'warn');
+          return;
+        }
+
+        const entradaIso = dIn.toISOString();
+        const saidaIso = dOut.toISOString();
+
+        if (pontoId) {
+          const id = Number(pontoId);
+          const idx = this.state.pontos.findIndex(p => Number(p.id) === id);
+          if (idx > -1) {
+            this.state.pontos[idx] = {
+              ...this.state.pontos[idx],
+              cuidadorId,
+              casaId,
+              entrada: entradaIso,
+              saida: saidaIso,
+              totalHoras,
+              status: 'fechado',
+              observacoes
+            };
+            this.markPending('pendingPontos', id);
+          }
+        } else {
+          const newId = Date.now();
+          this.state.pontos.unshift({
+            id: newId,
+            cuidadorId,
+            casaId,
+            entrada: entradaIso,
+            saida: saidaIso,
+            totalHoras,
+            status: 'fechado',
+            observacoes
+          });
+          this.markPending('pendingPontos', newId);
+        }
+
+        this.state.pontos.sort((a, b) => new Date(b.entrada) - new Date(a.entrada));
+        this.saveState();
+        this.closeModal();
+        this.showToast('Turno guardado!', 'success');
+        this.renderCurrentView();
+      },
+
+      // --- LANÇAMENTO EM LOTE (VÁRIOS DIAS) ---
+
+      openMultiOverrideModal() {
+        const hoje = this.formatarDataYMD(new Date());
+        const diasLabels = [
+          { d: 1, lbl: 'Seg' }, { d: 2, lbl: 'Ter' }, { d: 3, lbl: 'Qua' },
+          { d: 4, lbl: 'Qui' }, { d: 5, lbl: 'Sex' }, { d: 6, lbl: 'Sáb' }, { d: 0, lbl: 'Dom' }
+        ];
+
+        this.openModal(`
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-[#2B2620] pb-2.5">
+              <h3 class="text-base font-extrabold text-white">📅 Lançar Vários Dias</h3>
+              <button onclick="app.closeModal()" class="text-gray-400 text-lg px-2">✕</button>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-gray-300 mb-1 font-bold">Cuidadora</label>
+                  <select id="mvCuidador" onchange="app.atualizarPreviewMultiDias()"
+                          class="w-full p-2.5 rounded-xl bg-black border border-[#2E2923] text-white font-bold">
+                    ${this.state.cuidadores.map(c => `<option value="${c.id}">${escapeHtml(c.nome)}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-gray-300 mb-1 font-bold">Casa</label>
+                  <select id="mvCasa" onchange="app.atualizarPreviewMultiDias()"
+                          class="w-full p-2.5 rounded-xl bg-black border border-[#2E2923] text-white font-bold">
+                    ${this.state.casas.map(c => `<option value="${c.id}">${escapeHtml(c.nome)}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-gray-300 mb-1 font-bold">De (Data Início)</label>
+                  <input type="date" id="mvDataIni" value="${hoje}" onchange="app.atualizarPreviewMultiDias()"
+                         class="w-full p-2.5 rounded-xl bg-black border border-[#2E2923] text-white font-bold" />
+                </div>
+                <div>
+                  <label class="block text-gray-300 mb-1 font-bold">Até (Data Fim)</label>
+                  <input type="date" id="mvDataFim" value="${hoje}" onchange="app.atualizarPreviewMultiDias()"
+                         class="w-full p-2.5 rounded-xl bg-black border border-[#2E2923] text-white font-bold" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-gray-300 mb-1.5 font-bold">Dias da Semana a Incluir</label>
+                <div class="grid grid-cols-7 gap-1">
+                  ${diasLabels.map(item => `
+                    <label class="flex flex-col items-center p-1.5 rounded-xl bg-black border border-[#2E2923] cursor-pointer">
+                      <input type="checkbox" class="mvDiaChk accent-[#C5A059]" value="${item.d}" checked onchange="app.atualizarPreviewMultiDias()" />
+                      <span class="text-[11px] font-bold text-gray-200 mt-1">${item.lbl}</span>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-gray-300 mb-1 font-bold">Hora Entrada</label>
+                  <input type="time" id="mvHoraIn" value="09:30" onchange="app.recalcularHorasMultiDias()"
+                         class="w-full p-2.5 rounded-xl bg-black border border-[#2E2923] text-white font-bold" />
+                </div>
+                <div>
+                  <label class="block text-gray-300 mb-1 font-bold">Hora Saída</label>
+                  <input type="time" id="mvHoraOut" value="21:30" onchange="app.recalcularHorasMultiDias()"
+                         class="w-full p-2.5 rounded-xl bg-black border border-[#2E2923] text-white font-bold" />
+                </div>
+              </div>
+
+              <div class="p-3 rounded-2xl bg-black border border-gold/40 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-gray-200 font-bold">Horas por cada dia:</span>
+                  <span id="mvNoturnoTag" class="hidden text-[11px] px-2 py-0.5 rounded bg-indigo-950 text-indigo-200 border border-indigo-500/40 font-bold">🌙 Passa da meia-noite</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="const el=document.getElementById('mvHorasDia'); el.value=Math.max(0.5, Number(el.value)-0.5); app.atualizarPreviewMultiDias();"
+                          class="px-4 py-2.5 rounded-xl bg-surface2 border border-gray-600 font-extrabold">-0.5h</button>
+                  <input type="number" step="0.5" min="0.5" id="mvHorasDia" value="12" oninput="app.atualizarPreviewMultiDias()"
+                         class="w-full p-2 rounded-xl bg-surface2 text-center text-lg font-extrabold text-emerald-400 border border-[#332D26]" />
+                  <button type="button" onclick="const el=document.getElementById('mvHorasDia'); el.value=Number(el.value)+0.5; app.atualizarPreviewMultiDias();"
+                          class="px-4 py-2.5 rounded-xl bg-surface2 border border-gray-600 font-extrabold">+0.5h</button>
+                </div>
+                <p id="mvResumoPreview" class="text-xs text-center text-emerald-300 font-bold"></p>
+              </div>
+
+              <div id="mvOverlapWarning" class="hidden p-3 rounded-xl bg-amber-950/70 border border-amber-500/50 text-amber-200 text-xs font-semibold"></div>
+
+              <div>
+                <label class="block text-gray-300 mb-1 font-bold">Observação</label>
+                <input type="text" id="mvObs" value="Lançamento em lote"
+                       class="w-full p-2.5 rounded-xl bg-black border border-[#2E2923] text-white text-sm" />
+              </div>
+            </div>
+
+            <button onclick="app.salvarMultiDias()"
+                    class="w-full py-4 rounded-2xl bg-gold text-black font-extrabold text-base btn-active">
+              💾 Criar Turnos Selecionados
+            </button>
+          </div>
+        `);
+        this.recalcularHorasMultiDias();
+      },
+
+      calcularTurnosGeradosMultiDias() {
+        const dIniStr = document.getElementById('mvDataIni')?.value;
+        const dFimStr = document.getElementById('mvDataFim')?.value;
+        const hInStr = document.getElementById('mvHoraIn')?.value;
+        const hOutStr = document.getElementById('mvHoraOut')?.value;
+        if (!dIniStr || !dFimStr || !hInStr || !hOutStr) return [];
+
+        const diasPermitidos = new Set(
+          Array.from(document.querySelectorAll('.mvDiaChk:checked')).map(cb => Number(cb.value))
+        );
+
+        const [y1, m1, day1] = dIniStr.split('-').map(Number);
+        const [y2, m2, day2] = dFimStr.split('-').map(Number);
+        const [hhIn, mmIn] = hInStr.split(':').map(Number);
+        const [hhOut, mmOut] = hOutStr.split(':').map(Number);
+
+        const inicio = new Date(y1, m1 - 1, day1);
+        const fim = new Date(y2, m2 - 1, day2);
+        const viraNoite = (hhOut * 60 + mmOut) <= (hhIn * 60 + mmIn);
+
+        const turnos = [];
+        const cur = new Date(inicio);
+        let guard = 0;
+        while (cur <= fim && guard < 31) {
+          guard++;
+          if (diasPermitidos.has(cur.getDay())) {
+            const dtIn = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate(), hhIn, mmIn, 0, 0);
+            const dtOut = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + (viraNoite ? 1 : 0), hhOut, mmOut, 0, 0);
+            turnos.push({ entradaIso: dtIn.toISOString(), saidaIso: dtOut.toISOString() });
+          }
+          cur.setDate(cur.getDate() + 1);
+        }
+        return turnos;
+      },
+
+      recalcularHorasMultiDias() {
+        const hInStr = document.getElementById('mvHoraIn')?.value;
+        const hOutStr = document.getElementById('mvHoraOut')?.value;
+        const elHoras = document.getElementById('mvHorasDia');
+        const tagNoturno = document.getElementById('mvNoturnoTag');
+        if (!hInStr || !hOutStr || !elHoras) return;
+
+        const [hhIn, mmIn] = hInStr.split(':').map(Number);
+        const [hhOut, mmOut] = hOutStr.split(':').map(Number);
+        const mIn = hhIn * 60 + mmIn;
+        const mOut = hhOut * 60 + mmOut;
+        const viraNoite = mOut <= mIn;
+        if (tagNoturno) tagNoturno.classList.toggle('hidden', !viraNoite);
+
+        const duracaoMin = viraNoite ? (24 * 60 - mIn + mOut) : (mOut - mIn);
+        elHoras.value = Math.max(0.5, this.arredondarBlocosMeiaHora(duracaoMin));
+        this.atualizarPreviewMultiDias();
+      },
+
+      atualizarPreviewMultiDias() {
+        const preview = document.getElementById('mvResumoPreview');
+        const warnEl = document.getElementById('mvOverlapWarning');
+        if (!preview) return;
+        const turnos = this.calcularTurnosGeradosMultiDias();
+        const horasDia = Number(document.getElementById('mvHorasDia')?.value || 0);
+        const cuidadorId = Number(document.getElementById('mvCuidador')?.value || 1);
+        const casaId = Number(document.getElementById('mvCasa')?.value || 1);
+        const taxa = this.obterValorHoraCuidadora(cuidadorId, casaId);
+        const totalHoras = turnos.length * horasDia;
+        preview.textContent = turnos.length > 0
+          ? `${turnos.length} turno(s) • Total: ${this.formatarHoras(totalHoras)} (${this.formatarMoeda(totalHoras * taxa)})`
+          : 'Nenhum dia selecionado neste intervalo';
+
+        if (warnEl) {
+          const diasComConflito = turnos.filter(t =>
+            this.verificarSobreposicaoTurno(cuidadorId, t.entradaIso, t.saidaIso).length > 0
+          ).length;
+          if (diasComConflito > 0) {
+            warnEl.classList.remove('hidden');
+            warnEl.textContent = `⚠️ Atenção: ${diasComConflito} destes dias cruza(m) horário com turno já existente desta cuidadora.`;
+          } else {
+            warnEl.classList.add('hidden');
+          }
+        }
+      },
+
+      salvarMultiDias() {
+        const cuidadorId = Number(document.getElementById('mvCuidador').value);
+        const casaId = Number(document.getElementById('mvCasa').value);
+        const totalHoras = Number(document.getElementById('mvHorasDia').value || 0);
+        const observacoes = document.getElementById('mvObs').value.trim();
+        const gerados = this.calcularTurnosGeradosMultiDias();
+
+        if (gerados.length === 0) {
+          this.showToast('Selecione um intervalo válido com pelo menos 1 dia.', 'warn');
+          return;
+        }
+
+        const existingIds = new Set(this.state.pontos.map(p => Number(p.id)));
+        let nextId = Date.now();
+        gerados.forEach(g => {
+          while (existingIds.has(nextId)) nextId++;
+          existingIds.add(nextId);
+          this.state.pontos.unshift({
+            id: nextId,
+            cuidadorId,
+            casaId,
+            entrada: g.entradaIso,
+            saida: g.saidaIso,
+            totalHoras,
+            status: 'fechado',
+            observacoes
+          });
+          this.markPending('pendingPontos', nextId);
+          nextId++;
+        });
+
+        this.state.pontos.sort((a, b) => new Date(b.entrada) - new Date(a.entrada));
+        this.saveState();
+        this.closeModal();
+        this.showToast(`${gerados.length} turno(s) criados com sucesso!`, 'success');
+        this.renderCurrentView();
+      },
+
+      openConfirmModal({ title, message, confirmLabel = 'Confirmar', confirmClass = 'bg-rose-600 text-white', onConfirm }) {
+        this._pendingConfirmAction = onConfirm;
+        this.openModal(`
+          <div class="text-center space-y-4 py-1">
+            <h3 class="text-lg font-extrabold text-white">${escapeHtml(title)}</h3>
+            <p class="text-sm text-gray-200 leading-relaxed">${escapeHtml(message)}</p>
+            <div class="grid grid-cols-2 gap-2.5 pt-2">
+              <button onclick="app.closeModal()"
+                      class="py-3.5 rounded-2xl bg-surface2 border border-[#38312A] text-sm font-bold text-gray-200 btn-active">
+                Cancelar
+              </button>
+              <button onclick="const fn=app._pendingConfirmAction; app.closeModal(); if(fn) fn();"
+                      class="py-3.5 rounded-2xl text-sm font-extrabold btn-active ${confirmClass}">
+                ${escapeHtml(confirmLabel)}
+              </button>
+            </div>
+          </div>
+        `);
+      },
+
+      apagarTurno(pontoId) {
+        this.openConfirmModal({
+          title: '🗑️ Apagar Turno?',
+          message: 'Tem a certeza que deseja apagar este registo de turno? Esta ação remove o turno de todos os telemóveis.',
+          confirmLabel: 'Sim, Apagar',
+          onConfirm: () => {
+            const id = Number(pontoId);
+            this.state.pontos = this.state.pontos.filter(p => Number(p.id) !== id);
+            this.unmarkPending('pendingPontos', id);
+            this.markPending('pendingDeletedPontos', id);
+            this.saveState();
+            this.showToast('Turno apagado.', 'info');
+            this.renderCurrentView();
+          }
+        });
+      },
+
+      // --- MÓDULO DE FOLGAS ---
+
+      openFolgaModal(defaultCuidadorId = null) {
+        const hoje = this.formatarDataYMD(new Date());
+        const targetId = defaultCuidadorId || (this.currentUser && !this.currentUser.isLuca ? this.currentUser.id : 1);
+        const podeEscolherOutra = Boolean(this.currentUser && (this.currentUser.isAdmin || this.currentUser.isLuca));
+
+        this.openModal(`
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-[#2B2620] pb-2.5">
+              <h3 class="text-lg font-extrabold text-white">🏖️ Marcar Dia de Folga</h3>
+              <button onclick="app.closeModal()" class="text-gray-400 text-lg px-2">✕</button>
+            </div>
+
+            <div class="space-y-3 text-sm">
+              <div>
+                <label class="block text-gray-300 mb-1 font-bold">Cuidadora</label>
+                <select id="folgaCuidador" ${!podeEscolherOutra ? 'disabled' : ''}
+                        class="w-full p-3.5 rounded-xl bg-black border border-[#2E2923] text-white font-bold">
+                  ${this.state.cuidadores.map(c => `
+                    <option value="${c.id}" ${Number(c.id) === Number(targetId) ? 'selected' : ''}>${escapeHtml(c.nome)}</option>
+                  `).join('')}
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-gray-300 mb-1 font-bold">Data da Folga</label>
+                <input type="date" id="folgaData" value="${hoje}"
+                       class="w-full p-3.5 rounded-xl bg-black border border-[#2E2923] text-white font-bold" />
+              </div>
+
+              <div>
+                <label class="block text-gray-300 mb-1 font-bold">Motivo / Período</label>
+                <input type="text" id="folgaMotivo" placeholder="Ex.: Folga semanal / Dia inteiro / Manhã"
+                       value="Folga semanal"
+                       class="w-full p-3.5 rounded-xl bg-black border border-[#2E2923] text-white" />
+              </div>
+            </div>
+
+            <button onclick="app.salvarFolga()"
+                    class="w-full py-4 rounded-2xl bg-gold text-black font-extrabold text-base btn-active">
+              Confirmar Folga
+            </button>
+          </div>
+        `);
+      },
+
+      salvarFolga() {
+        const cuidadorId = Number(document.getElementById('folgaCuidador').value);
+        const data = document.getElementById('folgaData').value;
+        const motivo = document.getElementById('folgaMotivo').value.trim() || 'Folga';
+        if (!data) return;
+
+        const id = Date.now();
+        this.state.folgas.unshift({ id, cuidadorId, data, motivo });
+        this.state.folgas.sort((a, b) => new Date(a.data) - new Date(b.data));
+        this.markPending('pendingFolgas', id);
+        this.saveState();
+        this.closeModal();
+        this.showToast('Folga registada na escala!', 'success');
+        this.renderCurrentView();
+      },
+
+      removerFolga(id) {
+        const numId = Number(id);
+        this.state.folgas = this.state.folgas.filter(f => Number(f.id) !== numId);
+        this.unmarkPending('pendingFolgas', numId);
+        this.markPending('pendingDeletedFolgas', numId);
+        this.saveState();
+        this.showToast('Folga removida.', 'info');
+        this.renderCurrentView();
+      },
+
+      renderAdminTabFolgas() {
+        const hojeIso = this.formatarDataYMD(new Date());
+        const futuras = this.state.folgas.filter(f => f.data >= hojeIso);
+        const passadas = this.state.folgas.filter(f => f.data < hojeIso).slice().reverse();
+
+        const renderCard = (f) => {
+          const c = this.state.cuidadores.find(x => Number(x.id) === Number(f.cuidadorId));
+          const dataFormatada = f.data.split('-').reverse().join('/');
+          return `
+            <div class="p-3.5 rounded-2xl bg-black border border-[#28231E] flex items-center justify-between gap-2 text-xs">
+              <div>
+                <p class="text-sm font-bold text-white">🏖️ ${escapeHtml(c ? c.nome : 'Cuidadora')} — ${dataFormatada}</p>
+                <p class="text-gray-300 mt-0.5">${escapeHtml(f.motivo)}</p>
+              </div>
+              <button onclick="app.removerFolga(${f.id})"
+                      class="px-3 py-2 rounded-xl bg-rose-950/70 text-rose-200 border border-rose-500/40 font-bold btn-active shrink-0">
+                Remover
+              </button>
+            </div>
+          `;
+        };
+
+        return `
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between">
+              <p class="text-sm font-extrabold text-white">Escala de Folgas</p>
+              <button onclick="app.openFolgaModal()"
+                      class="px-3.5 py-2.5 rounded-xl bg-gold text-black font-extrabold text-xs btn-active">
+                + Nova Folga
+              </button>
+            </div>
+
+            ${futuras.length === 0
+              ? '<p class="text-sm text-gray-400 text-center py-3">Nenhuma folga futura agendada.</p>'
+              : `<div class="space-y-2">${futuras.map(renderCard).join('')}</div>`}
+
+            ${passadas.length > 0 ? `
+              <div class="pt-2 border-t border-[#24201C] space-y-2">
+                <button onclick="app.showOldFolgas = !app.showOldFolgas; app.renderCurrentView();"
+                        class="w-full py-2.5 rounded-xl bg-surface2 border border-[#332D26] text-xs font-bold text-gray-300 btn-active">
+                  ${this.showOldFolgas ? 'Esconder folgas antigas ▲' : `Ver folgas anteriores (${passadas.length}) ▼`}
+                </button>
+                ${this.showOldFolgas ? `<div class="space-y-2 opacity-80">${passadas.map(renderCard).join('')}</div>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      },
+
+      // --- ABA EQUIPA & REGRAS ---
+
+      toggleRevealPin(id) {
+        this.revealedPinIds[id] = !this.revealedPinIds[id];
+        this.renderCurrentView();
+      },
+
+      renderAdminTabEquipa() {
+        return `
+          <div class="space-y-4">
+            <!-- Toggle Repasse Casa 3 (Sincronizado na nuvem) -->
+            <div class="p-3.5 rounded-2xl bg-black border border-[#2C2620] flex items-center justify-between gap-3">
+              <div>
+                <p class="text-sm font-extrabold text-white">Repasse Integral Casa 3 (Turnos)</p>
+                <p class="text-xs text-gray-300 mt-0.5">
+                  ${this.state.casa3FullRepasse
+                    ? 'Ativo: Cuidadora recebe 7,50 €/h inteiros'
+                    : 'Padrão: Cuidadora 6,00 €/h • Gestão retém 1,50 €/h'}
+                </p>
+              </div>
+              <button onclick="app.toggleCasa3Repasse()"
+                      class="px-3.5 py-2.5 rounded-xl font-extrabold text-xs shrink-0 btn-active ${this.state.casa3FullRepasse ? 'bg-emerald-500 text-black' : 'bg-surface2 text-gray-200 border border-gray-600'}">
+                ${this.state.casa3FullRepasse ? '7,50€/h ON' : '6,00€/h'}
+              </button>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-extrabold text-gray-300 uppercase tracking-wider">Equipa Ativa</p>
+                <button onclick="app.openNovaCuidadoraModal()"
+                        class="px-3.5 py-2.5 rounded-xl bg-gold text-black font-extrabold text-xs btn-active">
+                  + Nova Cuidadora
+                </button>
+              </div>
+
+              ${this.state.cuidadores.map(c => {
+                const showPin = Boolean(this.revealedPinIds[c.id]);
+                return `
+                  <div class="p-3.5 rounded-2xl bg-black border border-[#28231E] space-y-3 text-xs">
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-3">
+                        <img src="${this.obterAvatarSrc(c)}"
+                             data-fallback-name="${escapeHtml(c.nome)}"
+                             onerror="app.fallbackAvatar(this)"
+                             class="w-12 h-12 rounded-full object-cover border border-gold/50 shrink-0" />
+                        <div>
+                          <p class="text-sm font-extrabold text-white">${escapeHtml(c.nome)}</p>
+                          <p class="text-xs text-gray-300">Base: ${this.formatarMoeda(c.valorHora)}/h • PIN: <strong class="text-gold">${showPin ? escapeHtml(c.pin) : '••••'}</strong></p>
+                        </div>
+                      </div>
+                      <button onclick="app.toggleRevealPin(${c.id})"
+                              class="px-2.5 py-1.5 rounded-xl bg-surface2 border border-[#38312A] text-gray-200 font-bold btn-active">
+                        ${showPin ? '🙈' : '👁️ PIN'}
+                      </button>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5">
+                      <button onclick="app.triggerPhotoUpload(${c.id})"
+                              class="py-2 rounded-xl bg-surface2 border border-gray-700 text-gray-200 font-bold btn-active">
+                        📷 Foto
+                      </button>
+                      <button onclick="app.openEditarCuidadoraModal(${c.id})"
+                              class="py-2 rounded-xl bg-surface2 border border-[#38312A] text-white font-bold btn-active">
+                        ✏️ Editar
+                      </button>
+                      <button onclick="app.resetarPinCuidadora(${c.id})"
+                              class="py-2 rounded-xl bg-surface2 border border-gold/40 text-gold font-bold btn-active">
+                        🔑 Reset PIN
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      },
+
+      toggleCasa3Repasse() {
+        this.state.casa3FullRepasse = !this.state.casa3FullRepasse;
+        this.markPending('pendingPagamentos', CFG_CASA3_KEY);
+        this.saveState();
+        this.showToast(
+          this.state.casa3FullRepasse ? 'Casa 3: Repasse integral (7,50€/h) ativado.' : 'Casa 3: Margem de gestão (6,00€/h) ativada.',
+          'info'
+        );
+        this.renderCurrentView();
+      },
+
+      resetarPinCuidadora(id) {
+        const c = this.state.cuidadores.find(x => Number(x.id) === Number(id));
+        if (!c) return;
+        this.openConfirmModal({
+          title: `🔑 Resetar PIN de ${c.nome}?`,
+          message: `O PIN de acesso de ${c.nome} voltará a ser 1234.`,
+          confirmLabel: 'Resetar para 1234',
+          confirmClass: 'bg-gold text-black',
+          onConfirm: () => {
+            c.pin = '1234';
+            this.markPending('pendingCuidadores', Number(c.id));
+            this.saveState();
+            this.showToast(`PIN de ${c.nome} restaurado para 1234.`, 'success');
+            this.renderCurrentView();
+          }
+        });
+      },
+
+      openEditarCuidadoraModal(id) {
+        const c = this.state.cuidadores.find(x => Number(x.id) === Number(id));
+        if (!c) return;
+        this.openModal(`
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-[#2B2620] pb-2">
+              <h3 class="text-base font-extrabold text-white">✏️ Editar ${escapeHtml(c.nome)}</h3>
+              <button onclick="app.closeModal()" class="text-gray-400 text-lg px-2">✕</button>
+            </div>
+            <div class="space-y-3 text-sm">
+              <div>
+                <label class="block text-gray-300 mb-1 font-bold">Nome</label>
+                <input type="text" id="editCuidNome" value="${escapeHtml(c.nome)}"
+                       class="w-full p-3 rounded-xl bg-black border border-[#2E2923] text-white font-bold" />
+              </div>
+              <div>
+                <label class="block text-gray-300 mb-1 font-bold">Função / Cargo</label>
+                <input type="text" id="editCuidCargo" value="${escapeHtml(c.cargo)}"
+                       class="w-full p-3 rounded-xl bg-black border border-[#2E2923] text-white font-bold" />
+              </div>
+              <div>
+                <label class="block text-gray-300 mb-1 font-bold">Valor/Hora Base (€)</label>
+                <input type="number" step="0.5" min="1" id="editCuidValor" value="${Number(c.valorHora || 6)}"
+                       class="w-full p-3 rounded-xl bg-black border border-[#2E2923] text-white font-bold" />
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="app.closeModal()" class="w-1/3 py-3.5 rounded-xl bg-surface2 text-sm font-bold text-gray-300">Cancelar</button>
+              <button onclick="app.salvarEdicaoCuidadora(${c.id})" class="w-2/3 py-3.5 rounded-xl bg-gold text-black font-extrabold text-sm">Guardar</button>
+            </div>
+          </div>
+        `);
+      },
+
+      salvarEdicaoCuidadora(id) {
+        const c = this.state.cuidadores.find(x => Number(x.id) === Number(id));
+        if (!c) return;
+        const nome = document.getElementById('editCuidNome').value.trim();
+        const cargo = document.getElementById('editCuidCargo').value.trim() || 'Cuidadora de Confiança';
+        const valorHora = Number(document.getElementById('editCuidValor').value || 6.00);
+        if (!nome) {
+          this.showToast('O nome não pode ficar vazio.', 'warn');
+          return;
+        }
+        c.nome = nome;
+        c.cargo = cargo;
+        c.valorHora = valorHora;
+        this.markPending('pendingCuidadores', Number(c.id));
+        this.saveState();
+        this.closeModal();
+        this.showToast(`Dados de ${nome} atualizados!`, 'success');
+        this.renderCurrentView();
+      },
+
+      openNovaCuidadoraModal() {
+        this.openModal(`
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-[#2B2620] pb-2">
+              <h3 class="text-base font-extrabold text-white">👩‍⚕️ Cadastrar Nova Cuidadora</h3>
+              <button onclick="app.closeModal()" class="text-gray-400 text-lg px-2">✕</button>
+            </div>
+            <div class="space-y-3 text-sm">
+              <div>
+                <label class="block text-gray-300 mb-1 font-bold">Nome</label>
+                <input type="text" id="newCuidadoraNome" placeholder="Ex.: Cláudia"
+                       class="w-full p-3 rounded-xl bg-black border border-[#2E2923] text-white font-bold" />
+              </div>
+              <div>
+                <label class="block text-gray-300 mb-1 font-bold">PIN Inicial (4 dígitos)</label>
+                <input type="text" inputmode="numeric" id="newCuidadoraPin" value="1234" maxlength="4"
+                       class="w-full p-3 rounded-xl bg-black border border-[#2E2923] text-white font-bold" />
+              </div>
+              <div>
+                <label class="block text-gray-300 mb-1 font-bold">Valor/Hora Base (€)</label>
+                <input type="number" step="0.5" id="newCuidadoraValor" value="6.00"
+                       class="w-full p-3 rounded-xl bg-black border border-[#2E2923] text-white font-bold" />
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="app.closeModal()" class="w-1/3 py-3.5 rounded-xl bg-surface2 text-sm font-bold text-gray-300">Cancelar</button>
+              <button onclick="app.salvarNovaCuidadora()" class="w-2/3 py-3.5 rounded-xl bg-gold text-black font-extrabold text-sm">Cadastrar</button>
+            </div>
+          </div>
+        `);
+      },
+
+      salvarNovaCuidadora() {
+        const nome = document.getElementById('newCuidadoraNome').value.trim();
+        const pinRaw = document.getElementById('newCuidadoraPin').value.trim();
+        const pin = /^\d{4}$/.test(pinRaw) ? pinRaw : '1234';
+        const valorHora = Number(document.getElementById('newCuidadoraValor').value || 6.00);
+        if (!nome) {
+          this.showToast('Escreva o nome da cuidadora.', 'warn');
+          return;
+        }
+
+        const newId = Date.now();
+        this.state.cuidadores.push({
+          id: newId,
+          nome,
+          cargo: 'Cuidadora de Confiança',
+          pin,
+          valorHora,
+          isAdmin: false,
+          avatarBase64: ''
+        });
+        this.markPending('pendingCuidadores', newId);
+        this.saveState();
+        this.closeModal();
+        this.showToast(`${nome} cadastrada na equipa!`, 'success');
+        this.renderCurrentView();
+      },
+
+      // --- RELATÓRIOS WHATSAPP (GERAL, POR FAMÍLIA E POR CUIDADORA) ---
+
+      copiarRelatorioWhatsApp() {
+        const fecho = this.calcularFechoGeralSemana(this.semanaOffset);
+        const inicio = this.formatarDataCurta(fecho.inicio);
+        const fim = this.formatarDataCurta(fecho.domingo);
+
+        let txt = `🌸 *GUARDIÃ DAS MAGNÓLIAS* 🌸\n`;
+        txt += `📅 *Fecho Semanal (${inicio} a ${fim})*\n\n`;
+        txt += `🏡 *A COBRAR POR FAMÍLIA:*\n`;
+        fecho.porCasa.forEach(c => {
+          txt += `• *${c.paciente}:* ${this.formatarHoras(c.horas)} → *${this.formatarMoeda(c.totalCobrar)}*\n`;
+        });
+        txt += `\n👩‍⚕️ *REPASSE À EQUIPA:*\n`;
+        fecho.porCuidadora.forEach(c => {
+          txt += `• *${c.nome}:* ${this.formatarHoras(c.horas)} → *${this.formatarMoeda(c.totalPagar)}*\n`;
+        });
+        txt += `\n✨ *Total Faturado:* ${this.formatarMoeda(fecho.faturacaoTotal)}`;
+        txt += `\n💼 *Total Gestora:* ${this.formatarMoeda(fecho.lucroLiquidoGestora)} (Turnos: ${this.formatarMoeda(fecho.ganhoProprioGestora)} + Margem: ${this.formatarMoeda(fecho.margemGestaoGestora)})`;
+
+        this.copiarTextoSeguro(txt, 'Fecho geral copiado! Cole no WhatsApp.');
+      },
+
+      copiarRelatorioCasa(casaId) {
+        const fecho = this.calcularFechoGeralSemana(this.semanaOffset);
+        const casa = fecho.porCasa.find(c => Number(c.id) === Number(casaId));
+        if (!casa || casa.turnos.length === 0) {
+          this.showToast('Sem turnos fechados nesta casa nesta semana.', 'warn');
+          return;
+        }
+        const diasSemana = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+        const inicio = this.formatarDataCurta(fecho.inicio);
+        const fim = this.formatarDataCurta(fecho.domingo);
+        const ordenados = [...casa.turnos].sort((a, b) => new Date(a.entrada) - new Date(b.entrada));
+
+        let txt = `🌸 *GUARDIÃ DAS MAGNÓLIAS* 🌸\n`;
+        txt += `${casa.icone} *${casa.paciente}*\n`;
+        txt += `📅 *Semana: ${inicio} a ${fim}*\n\n`;
+        txt += `📋 *Turnos realizados:*\n`;
+        ordenados.forEach(t => {
+          const dIn = new Date(t.entrada);
+          const dOut = t.saida ? new Date(t.saida) : null;
+          const dataStr = `${this.formatarDataCurta(dIn)} (${diasSemana[dIn.getDay()]})`;
+          const hIn = dIn.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+          const hOut = dOut ? dOut.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' }) : '--:--';
+          txt += `• ${dataStr}: ${hIn}–${hOut} (${this.formatarHoras(t.totalHoras)})\n`;
+        });
+        txt += `\n⏱️ *Total:* ${this.formatarHoras(casa.horas)} × ${this.formatarMoeda(casa.valorCliente)}/h`;
+        txt += `\n💶 *Total a regularizar:* *${this.formatarMoeda(casa.totalCobrar)}*`;
+
+        this.copiarTextoSeguro(txt, `Resumo de ${casa.nome} copiado!`);
+      },
+
+      copiarRelatorioCuidadora(cuidadorId) {
+        const fecho = this.calcularFechoGeralSemana(this.semanaOffset);
+        const cuid = fecho.porCuidadora.find(c => Number(c.id) === Number(cuidadorId));
+        if (!cuid || cuid.turnos.length === 0) {
+          this.showToast(`${cuid ? cuid.nome : 'Cuidadora'} não tem turnos nesta semana.`, 'warn');
+          return;
+        }
+        const diasSemana = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+        const inicio = this.formatarDataCurta(fecho.inicio);
+        const fim = this.formatarDataCurta(fecho.domingo);
+        const ordenados = [...cuid.turnos].sort((a, b) => new Date(a.entrada) - new Date(b.entrada));
+
+        let txt = `🌸 *GUARDIÃ DAS MAGNÓLIAS* 🌸\n`;
+        txt += `👩‍⚕️ *Extrato Semanal — ${cuid.nome}*\n`;
+        txt += `📅 *Semana: ${inicio} a ${fim}*\n\n`;
+        ordenados.forEach(t => {
+          const casa = this.state.casas.find(k => Number(k.id) === Number(t.casaId));
+          const dIn = new Date(t.entrada);
+          const dOut = t.saida ? new Date(t.saida) : null;
+          const dataStr = `${this.formatarDataCurta(dIn)} (${diasSemana[dIn.getDay()]})`;
+          const hIn = dIn.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+          const hOut = dOut ? dOut.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' }) : '--:--';
+          const val = Number(t.totalHoras || 0) * this.obterValorHoraCuidadora(cuid.id, t.casaId);
+          txt += `• ${dataStr} • ${casa ? casa.nome : 'Casa'}: ${hIn}–${hOut} (${this.formatarHoras(t.totalHoras)} → ${this.formatarMoeda(val)})\n`;
+        });
+        txt += `\n⏱️ *Total de horas:* ${this.formatarHoras(cuid.horas)}`;
+        txt += `\n💶 *Total a receber:* *${this.formatarMoeda(cuid.totalPagar)}*`;
+
+        this.copiarTextoSeguro(txt, `Extrato de ${cuid.nome} copiado!`);
+      },
+
+      // --- ALTERAR PIN ---
+
+      openChangePinModal(cuidadorId) {
+        const c = this.state.cuidadores.find(x => Number(x.id) === Number(cuidadorId));
+        if (!c) return;
+        this.openModal(`
+          <div class="space-y-4">
+            <h3 class="text-lg font-extrabold text-white">🔐 Alterar PIN de ${escapeHtml(c.nome)}</h3>
+            <div class="space-y-3 text-sm">
+              <div>
+                <label class="block text-gray-300 mb-1 font-bold">PIN Atual</label>
+                <input type="password" id="oldPinInput" maxlength="4" inputmode="numeric"
+                       class="w-full p-3.5 rounded-xl bg-black border border-[#2E2923] text-white text-center text-xl tracking-widest" />
+              </div>
+              <div>
+                <label class="block text-gray-300 mb-1 font-bold">Novo PIN (4 números)</label>
+                <input type="password" id="newPinInput" maxlength="4" inputmode="numeric"
+                       onkeydown="if(event.key==='Enter') app.confirmarNovoPin(${c.id})"
+                       class="w-full p-3.5 rounded-xl bg-black border border-[#2E2923] text-white text-center text-xl tracking-widest" />
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="app.closeModal()" class="w-1/3 py-3.5 rounded-xl bg-surface2 text-sm font-bold text-gray-300">Cancelar</button>
+              <button onclick="app.confirmarNovoPin(${c.id})" class="w-2/3 py-3.5 rounded-xl bg-gold text-black font-extrabold text-sm">Guardar PIN</button>
+            </div>
+          </div>
+        `);
+      },
+
+      confirmarNovoPin(cuidadorId) {
+        const c = this.state.cuidadores.find(x => Number(x.id) === Number(cuidadorId));
+        if (!c) return;
+        const oldPin = document.getElementById('oldPinInput').value.trim();
+        const newPin = document.getElementById('newPinInput').value.trim();
+
+        if (oldPin !== String(c.pin)) {
+          this.showToast('O PIN atual está incorreto.', 'error');
+          return;
+        }
+        if (!/^\d{4}$/.test(newPin)) {
+          this.showToast('O novo PIN deve ter exatamente 4 números.', 'warn');
+          return;
+        }
+        c.pin = newPin;
+        this.markPending('pendingCuidadores', Number(c.id));
+        this.saveState();
+        this.closeModal();
+        this.showToast('PIN atualizado com sucesso!', 'success');
+      },
+
+      // --- MÓDULO MASTER DEV ---
+
+      openLucaPinModal() {
+        this.openModal(`
+          <div class="space-y-4 text-center">
+            <div class="text-3xl">🛡️</div>
+            <h3 class="text-lg font-extrabold text-white">Acesso Master — Dev</h3>
+            <p class="text-sm text-gray-300">Área restrita de manutenção e override de base de dados</p>
+            <input type="password" id="lucaPinField" maxlength="4" inputmode="numeric" placeholder="••••"
+                   onkeydown="if(event.key==='Enter') app.verificarPinLuca()"
+                   class="w-44 mx-auto p-3.5 rounded-2xl bg-black border border-gold/50 text-white text-center text-2xl tracking-widest font-mono block" />
+            <div class="flex gap-2 pt-2">
+              <button onclick="app.closeModal()" class="w-1/2 py-3.5 rounded-xl bg-surface2 text-sm font-bold text-gray-300">Sair</button>
+              <button onclick="app.verificarPinLuca()" class="w-1/2 py-3.5 rounded-xl bg-gold text-black font-extrabold text-sm">Entrar</button>
+            </div>
+          </div>
+        `);
+        setTimeout(() => document.getElementById('lucaPinField')?.focus(), 50);
+      },
+
+      verificarPinLuca() {
+        const digitado = document.getElementById('lucaPinField').value.trim();
+        if (digitado === String(this.state.lucaPin || '0000')) {
+          this.closeModal();
+          this.pinTargetUser = null;
+          this.pinBuffer = '';
+          this.currentUser = { id: 999, nome: 'Admin (Master Dev)', isAdmin: true, isLuca: true };
+          document.getElementById('headerBackBtn').classList.remove('hidden');
+          this.renderLucaDashboard();
+        } else {
+          this.showToast('PIN Master incorreto.', 'error');
+        }
+      },
+
+      renderLucaDashboard() {
+        if (this.activeTimerInterval) clearInterval(this.activeTimerInterval);
+        const main = document.getElementById('mainView');
+        const fecho = this.calcularFechoGeralSemana(this.semanaOffset);
+        const pendentes = this.getTotalPendingCount();
+
+        main.innerHTML = `
+          <div class="space-y-4">
+            <div class="amoled-card rounded-3xl p-4 border-gold/60 bg-[#141210] flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-gold text-black font-extrabold uppercase">ROOT / DEV</span>
+                <h2 class="text-lg font-extrabold text-white mt-1">Consola Master — Dev</h2>
+                <p class="text-xs text-gray-400">Override total, Supabase, Backups e Equipa</p>
+              </div>
+              <button onclick="app.openAlterarPinLucaModal()" class="px-3 py-2 rounded-xl bg-surface2 border border-gold/40 text-xs text-gold font-bold shrink-0 btn-active">
+                PIN Dev
+              </button>
+            </div>
+
+            ${this.renderMonitoramentoAoVivo()}
+
+            <div class="grid grid-cols-4 gap-1.5 bg-surface p-1.5 rounded-2xl border border-[#25211D] text-xs font-extrabold">
+              <button onclick="app.setAdminTab('override')"
+                      class="py-2.5 rounded-xl transition ${this.adminTab === 'override' ? 'bg-gold text-black' : 'text-gray-300'}">
+                🛠️ Override
+              </button>
+              <button onclick="app.setAdminTab('resumo')"
+                      class="py-2.5 rounded-xl transition ${this.adminTab === 'resumo' ? 'bg-gold text-black' : 'text-gray-300'}">
+                💶 Fecho
+              </button>
+              <button onclick="app.setAdminTab('folgas')"
+                      class="py-2.5 rounded-xl transition ${this.adminTab === 'folgas' ? 'bg-gold text-black' : 'text-gray-300'}">
+                🏖️ Folgas
+              </button>
+              <button onclick="app.setAdminTab('equipa')"
+                      class="py-2.5 rounded-xl transition ${this.adminTab === 'equipa' ? 'bg-gold text-black' : 'text-gray-300'}">
+                👩‍⚕️ Equipa
+              </button>
+            </div>
+
+            <div class="amoled-card rounded-3xl p-4">
+              ${this.adminTab === 'override' ? this.renderAdminTabOverride() : ''}
+              ${this.adminTab === 'resumo' ? this.renderAdminTabResumo(fecho) : ''}
+              ${this.adminTab === 'folgas' ? this.renderAdminTabFolgas() : ''}
+              ${this.adminTab === 'equipa' ? this.renderAdminTabEquipa() : ''}
+            </div>
+
+            <div class="amoled-card rounded-3xl p-4 space-y-3 text-xs">
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-gold uppercase tracking-wider">☁️ Ligação Supabase & Backup JSON</h4>
+                <span class="text-[11px] text-gray-400">${this.state.pontos.length} turnos • ${pendentes} pend.</span>
+              </div>
+              <input type="text" id="supaUrlInput" value="${escapeHtml(this.state.supabaseUrl || '')}" placeholder="Supabase Project URL"
+                     class="w-full p-2.5 rounded-xl bg-black border border-[#2C2620] text-white" />
+              <input type="password" id="supaKeyInput" value="${escapeHtml(this.state.supabaseKey || '')}" placeholder="Supabase Anon Public Key"
+                     class="w-full p-2.5 rounded-xl bg-black border border-[#2C2620] text-white" />
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="app.salvarCredenciaisSupabase()" class="py-2.5 rounded-xl bg-emerald-700 text-white font-bold btn-active">
+                  Guardar Nuvem
+                </button>
+                <button onclick="app.manualSync()" class="py-2.5 rounded-xl bg-surface2 border border-emerald-500/40 text-emerald-300 font-bold btn-active">
+                  🔄 Forçar Sync
+                </button>
+                <button onclick="app.exportarBackupJson()" class="py-2.5 rounded-xl bg-surface2 border border-gray-700 text-gray-200 font-bold btn-active">
+                  📥 Exportar JSON
+                </button>
+                <button onclick="app.triggerImportBackup()" class="py-2.5 rounded-xl bg-surface2 border border-gold/40 text-gold font-bold btn-active">
+                  📤 Importar JSON
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      openAlterarPinLucaModal() {
+        this.openModal(`
+          <div class="space-y-4 text-center">
+            <h3 class="text-base font-extrabold text-white">🔐 Alterar PIN Master (Dev)</h3>
+            <input type="password" id="newLucaPinInput" maxlength="4" inputmode="numeric" value="${escapeHtml(this.state.lucaPin || '')}"
+                   onkeydown="if(event.key==='Enter') app.salvarPinLucaModal()"
+                   class="w-40 mx-auto p-3 rounded-2xl bg-black border border-gold/50 text-white text-center text-2xl tracking-widest font-mono block" />
+            <div class="flex gap-2">
+              <button onclick="app.closeModal()" class="w-1/2 py-3 rounded-xl bg-surface2 text-sm font-bold text-gray-300">Cancelar</button>
+              <button onclick="app.salvarPinLucaModal()" class="w-1/2 py-3 rounded-xl bg-gold text-black font-extrabold text-sm">Guardar</button>
+            </div>
+          </div>
+        `);
+      },
+
+      salvarPinLucaModal() {
+        const novo = (document.getElementById('newLucaPinInput')?.value || '').trim();
+        if (!/^\d{4}$/.test(novo)) {
+          this.showToast('O PIN deve ter exatamente 4 números.', 'warn');
+          return;
+        }
+        this.state.lucaPin = novo;
+        this.state.pendingLucaPin = true;
+        this.saveState();
+        this.closeModal();
+        this.showToast('PIN Master atualizado!', 'success');
+        this.renderLucaDashboard();
+      },
+
+      salvarCredenciaisSupabase() {
+        this.state.supabaseUrl = document.getElementById('supaUrlInput').value.trim();
+        this.state.supabaseKey = document.getElementById('supaKeyInput').value.trim();
+        this.saveState({ skipCloud: true });
+        this.initSupabase();
+        this.showToast('Configurações de nuvem atualizadas!', 'success');
+      },
+
+      exportarBackupJson() {
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(this.state, null, 2));
+        const a = document.createElement('a');
+        a.setAttribute("href", dataStr);
+        a.setAttribute("download", `backup_magnolias_${new Date().toISOString().slice(0,10)}.json`);
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        this.showToast('Backup JSON exportado!', 'success');
+      },
+
+      triggerImportBackup() {
+        const inp = document.createElement('input');
+        inp.type = 'file';
+        inp.accept = '.json,application/json';
+        inp.onchange = (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              if (parsed && Array.isArray(parsed.cuidadores)) {
+                this.openConfirmModal({
+                  title: '📤 Importar Backup JSON?',
+                  message: `Vai substituir os dados locais atuais por ${parsed.pontos?.length || 0} turno(s) e sincronizar com a nuvem.`,
+                  confirmLabel: 'Importar Agora',
+                  confirmClass: 'bg-gold text-black',
+                  onConfirm: async () => {
+                    this.state = {
+                      ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+                      ...parsed,
+                      _v4Schema: true,
+                      pendingPontos: (parsed.pontos || []).map(p => Number(p.id)),
+                      pendingFolgas: (parsed.folgas || []).map(f => Number(f.id)),
+                      pendingCuidadores: (parsed.cuidadores || []).map(c => Number(c.id)),
+                      pendingPagamentos: [...Object.keys(parsed.pagamentos || {}), CFG_CASA3_KEY],
+                      pendingDeletedPontos: [],
+                      pendingDeletedFolgas: [],
+                      pendingLucaPin: true
+                    };
+                    await this.saveState();
+                    this.showToast('Backup importado com sucesso!', 'success');
+                    this.renderCurrentView();
+                  }
+                });
+              } else {
+                this.showToast('Ficheiro de backup inválido.', 'error');
+              }
+            } catch (err) {
+              this.showToast('Erro ao ler ficheiro JSON: ' + err.message, 'error');
+            }
+          };
+          reader.readAsText(file);
+        };
+        inp.click();
+      },
+
+      // --- APOIO TÉCNICO (SIMULAÇÃO DEMO) ---
+
+      resetDemoData() {
+        const freshSeed = createDemoSeedData();
+        this.state = {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          pontos: freshSeed.pontos,
+          folgas: freshSeed.folgas
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+        this.currentUser = null;
+        this.pinTargetUser = null;
+        this.pinBuffer = '';
+        document.getElementById('headerBackBtn')?.classList.add('hidden');
+        this.renderHome();
+        this.showToast('Dados de demonstração restaurados!', 'success');
+      },
+
+      openSupportModal() {
+        const nomeUser = this.currentUser ? this.currentUser.nome : 'Cuidadora (Tela Inicial)';
+        const simularEnvio = (motivo) => {
+          this.closeModal();
+          this.showToast(`Demo: pedido "${motivo}" preparado para ${nomeUser}.`, 'info');
+        };
+        window.enviarZapSuporte = simularEnvio;
+
+        this.openModal(`
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-[#2B2620] pb-2.5">
+              <h3 class="text-lg font-extrabold text-white">💬 Apoio Técnico (Demo)</h3>
+              <button onclick="app.closeModal()" class="text-gray-400 text-lg px-2">✕</button>
+            </div>
+            <p class="text-sm text-gray-300 leading-relaxed">Em produção, cada botão abre o WhatsApp já preenchido com o nome da cuidadora e o turno atual:</p>
+
+            <div class="space-y-2.5 text-sm font-bold">
+              <button onclick="window.enviarZapSuporte('Esqueci-me de bater o ponto de entrada/saída')"
+                      class="w-full p-4 rounded-2xl bg-black border border-[#2C2620] text-left text-white hover:border-magnolia flex justify-between items-center btn-active">
+                <span>⏰ Esqueci-me de bater o ponto</span><span class="text-gold text-lg">→</span>
+              </button>
+              <button onclick="window.enviarZapSuporte('Dúvida sobre horas ou fecho da semana')"
+                      class="w-full p-4 rounded-2xl bg-black border border-[#2C2620] text-left text-white hover:border-magnolia flex justify-between items-center btn-active">
+                <span>💶 Dúvida sobre horas ou valores</span><span class="text-gold text-lg">→</span>
+              </button>
+              <button onclick="window.enviarZapSuporte('Preciso corrigir um turno que fechei errado')"
+                      class="w-full p-4 rounded-2xl bg-black border border-[#2C2620] text-left text-white hover:border-magnolia flex justify-between items-center btn-active">
+                <span>🛠️ Fechei um turno por engano</span><span class="text-gold text-lg">→</span>
+              </button>
+            </div>
+
+            <div class="pt-3 border-t border-[#221F1B] flex items-center justify-between text-xs text-gray-400">
+              <span>Tel Demo: +351 900 000 000</span>
+              <span class="text-gold font-bold">${DEMO_SUPPORT_EMAIL}</span>
+            </div>
+          </div>
+        `);
+      },
+
+      openModal(html) {
+        const overlay = document.getElementById('modalOverlay');
+        const content = document.getElementById('modalContent');
+        content.innerHTML = html;
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+      },
+
+      closeModal() {
+        const overlay = document.getElementById('modalOverlay');
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+        this._editingPontoId = null;
+        if (this._deferredRender) {
+          this._deferredRender = false;
+          this.renderCurrentView();
+        }
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => app.init());
+  </script>
+</body>
+</html>

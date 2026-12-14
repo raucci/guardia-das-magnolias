@@ -1,0 +1,12 @@
+# Local data backups & exports (never commit client/caregiver records)
+Backups_Dados/
+Versoes_Anteriores/
+GuardiaMagnolias_App_*.html
+
+# OS / Editor / Deploy state
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.netlify/
+guardia-app/.netlify/
